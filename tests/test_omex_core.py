@@ -517,6 +517,20 @@ def test_add_entry_after_a_removal_keeps_the_added_file(tmp_path: Path) -> None:
         assert zf.read("README.md") == b"replaced"
 
 
+def test_writing_over_an_existing_archive_logs_no_warning(
+    tmp_path: Path, caplog: pytest.LogCaptureFixture
+) -> None:
+    """A regenerated archive replaces the old one without a warning."""
+    target = tmp_path / "out.omex"
+    with Omex.from_omex(COMPMODELS) as omex:
+        omex.to_omex(target)
+        with caplog.at_level(logging.WARNING, logger="pymetadata"):
+            omex.to_omex(target)
+    assert caplog.messages == []
+    with zipfile.ZipFile(target) as zf:
+        assert "README.md" in zf.namelist()
+
+
 def test_get_path_of_an_entry_the_archive_has_no_content_for() -> None:
     """An entry a caller appended by hand has no content to extract."""
     with Omex.from_omex(COMPMODELS) as omex:

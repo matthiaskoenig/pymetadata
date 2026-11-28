@@ -1360,8 +1360,11 @@ class Omex:
             logger.warning("'omex_path' should be 'Path': '%s'", omex_path)
             omex_path = Path(omex_path)
 
+        # writing over an existing archive is what a factory which regenerates
+        # its archive does at every run, so it is no warning; the archive is
+        # replaced atomically below
         if omex_path.exists():
-            logger.warning("Existing omex is overwritten: '%s'", omex_path)
+            logger.debug("Existing omex is overwritten: '%s'", omex_path)
 
         # -1 is the default of zlib and zipfile, the default of this library is 9
         level = 9 if compresslevel == -1 else compresslevel
