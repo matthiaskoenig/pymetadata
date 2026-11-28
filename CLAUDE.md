@@ -28,14 +28,17 @@ tox -e ty                       # ty type check (config in [tool.ty] in pyprojec
 uvx ty check                    # same check, straight from the working tree
 ```
 
-`develop` is the default branch and takes every change through a pull request; direct pushes are rejected by the rulesets in `.github/rulesets/` (applied with `.github/rulesets/apply.sh`), which require the `tests`, `ruff`, `ty` and `docs` checks. Continuous integration is kept minimal: `tests` runs only `py3.14`, on linux, macos and windows, with pytest-xdist (`-n auto`), every workflow cancels a superseded run (`cancel-in-progress: true`), uv caches packages and interpreters, dependabot runs monthly. The other python versions run only locally. `main` only tracks the latest release and is fast-forwarded by the `sync-main` job of the release workflow, never by hand.
+`develop` is the default branch and takes every change through a pull request; direct pushes are rejected by the rulesets in `.github/rulesets/` (applied with `.github/rulesets/apply.sh`), which require the `tests`, `ruff`, `ty` and `docs` checks. Continuous integration is kept minimal: `tests` runs only `py3.14`, on linux, macos and windows, with pytest-xdist (`-n auto`), a pull request cancels its superseded run while a push to `develop` is never cancelled, uv caches packages and interpreters (saved only by `develop`), dependabot runs monthly. The other python versions run only locally. `main` only tracks the latest release and is fast-forwarded by the `sync-main` job of the release workflow, never by hand.
 
 Release steps are in `docs/development.md` (there is no separate `RELEASE.md`):
 the release is prepared on a branch, `uvx bump-my-version bump [major|minor|patch]`
 updates `src/pymetadata/__init__.py` and `CITATION.cff` and commits without
 tagging (`tag = false`, a squash merge would rewrite the commit), and the tag is
 created on `develop` after the pull request was merged, which triggers the PyPI
-release workflow.
+release workflow; the tag run does not test again, its job `tested on develop`
+waits for the green run of the push of that commit to `develop` (`gh workflow
+run ci-cd.yml --ref develop -f dry_run=true` tries the release path without
+uploading).
 
 Documentation is [Zensical](https://zensical.org/): markdown sources in `docs/`,
 configured in `zensical.toml`, built into the gitignored `site/`
