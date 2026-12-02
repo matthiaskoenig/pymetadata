@@ -1162,7 +1162,7 @@ requires-dist = [
     { name = "pronto", marker = "extra == 'dev'", specifier = ">=2.7.3" },
     { name = "pronto", marker = "extra == 'ontology'", specifier = ">=2.7.3" },
     { name = "pydantic", specifier = ">=2.12" },
-    { name = "pymetadata-core", specifier = ">=0.4.0" },
+    { name = "pymetadata-core", specifier = ">=0.5.0" },
     { name = "pytest", marker = "extra == 'dev'", specifier = ">=9.1.1" },
     { name = "pytest-cov", marker = "extra == 'dev'", specifier = ">=7.1.0" },
     { name = "requests", specifier = ">=2.34.2" },
@@ -1177,15 +1177,15 @@ provides-extras = ["dev", "ontology"]
 
 [[package]]
 name = "pymetadata-core"
-version = "0.4.0"
+version = "0.5.0"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/83/7c/05044c87264f91ff78b34f2b8de803e11fc8c3978b11c56529360f8d4168/pymetadata_core-0.4.0.tar.gz", hash = "sha256:942049953d420623d3104a9d6a190c9b7fba0f6bfcf3451b2a3d1ca9d4c7e40a", size = 2878479, upload-time = "2026-11-24T01:03:17.468Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/5a/a7/d972211dcf11a57fa158e9d19c4c715d694decebad52058d11d171015342/pymetadata_core-0.5.0.tar.gz", hash = "sha256:949a892974c78b6e683e4d3f6bf7e8d7d9dfb217e913c775f9e39f03a64a0e0f", size = 2878740, upload-time = "2026-12-02T09:01:43.395Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/fc/ff/d5ba77acb71eca5c414ccc771b1e9816b60751491aba058c9d9226c81b67/pymetadata_core-0.4.0-cp311-abi3-macosx_10_12_x86_64.whl", hash = "sha256:02ac188981cc5f594f4a77aebe6bebef8f1b16189cb21714b894d56aa39914ec", size = 393640, upload-time = "2026-11-24T01:03:10.919Z" },
-    { url = "https://files.pythonhosted.org/packages/8e/ef/ea3ba1863431ee82ceeaa993a24e7b941b7b0dea51ae28d122013cf70751/pymetadata_core-0.4.0-cp311-abi3-macosx_11_0_arm64.whl", hash = "sha256:e13126e2132bac925feeedc20d1d8a628c9efec534294d731dad8c2523fd02ab", size = 367111, upload-time = "2026-11-24T01:03:12.367Z" },
-    { url = "https://files.pythonhosted.org/packages/66/0d/13a5847a9ad374231079b7cf6cc89089b5ebaa93fc757a8405249f940a1e/pymetadata_core-0.4.0-cp311-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:ce6678a4299106f592f203fb4f21e4d20a210267a20c92b14e8fc5af6af4164c", size = 396681, upload-time = "2026-11-24T01:03:13.541Z" },
-    { url = "https://files.pythonhosted.org/packages/ed/9d/5bc4f739e28ebc23a934e30e4cfc30e0a36ec62ffdf4522dd022672e123c/pymetadata_core-0.4.0-cp311-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:e8cbbb71e9fd01bea774ddf7b907345df832f090b00aba864df1d139805e6e96", size = 409333, upload-time = "2026-11-24T01:03:14.854Z" },
-    { url = "https://files.pythonhosted.org/packages/37/90/04cd2a77f7ee31bf8c777329e0b31181cffae0bc23dfff7ede732bded3a0/pymetadata_core-0.4.0-cp311-abi3-win_amd64.whl", hash = "sha256:fe65dfaa4c551d11105a9dbfedb48f9a2a788136631a7299c7b1d5578f9f46a3", size = 331705, upload-time = "2026-11-24T01:03:16.141Z" },
+    { url = "https://files.pythonhosted.org/packages/4f/2c/977cc272d35844b1497a5c16c6bd7654f71165b5ba8e1787a98479d62351/pymetadata_core-0.5.0-cp311-abi3-macosx_10_12_x86_64.whl", hash = "sha256:adcdaf7b5fbbf52c5032ee4ecd2c0aed77af10846bbb982e1c9948c8681377de", size = 393631, upload-time = "2026-12-02T09:01:35.091Z" },
+    { url = "https://files.pythonhosted.org/packages/77/f5/956c29496bca8bd4722b76ed3767b334a0d9e132ffa4fa7ffc31049821f8/pymetadata_core-0.5.0-cp311-abi3-macosx_11_0_arm64.whl", hash = "sha256:e037e33c0058c6b9d8dae68a478aa00c48ce899e7a19619b643318c622bb2a74", size = 366977, upload-time = "2026-12-02T09:01:36.784Z" },
+    { url = "https://files.pythonhosted.org/packages/44/08/5ae2c34684283ba3b4e29cd00590b16e37829a22199bfb966318467118f5/pymetadata_core-0.5.0-cp311-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:a5a4d60dec6e54ff4beca678f8b9a161ae44b048b89c76c1eb5a9ef43a2c69f7", size = 396701, upload-time = "2026-12-02T09:01:38.164Z" },
+    { url = "https://files.pythonhosted.org/packages/42/0b/2f3c2f366e6da2dc5300c1d9d4e43f69df57ee1ec61bfc3617d8348c5f3d/pymetadata_core-0.5.0-cp311-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:84f50b5875c4eccd9aa583fca8d15d8065ace7936d6344b97bb1f2612641f941", size = 409229, upload-time = "2026-12-02T09:01:39.845Z" },
+    { url = "https://files.pythonhosted.org/packages/61/08/88e124914d1393cebb01dc2d2628e2af5f8aff4d7adea77c1f1992071e54/pymetadata_core-0.5.0-cp311-abi3-win_amd64.whl", hash = "sha256:52dc5646d7fee34d3c395a7cdddeae9cf6d72ca4269ceecc5527f880bf6b785b", size = 331819, upload-time = "2026-12-02T09:01:41.485Z" },
 ]
 
 [[package]]
