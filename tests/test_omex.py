@@ -4,8 +4,10 @@ import gc
 import os
 import stat
 import zipfile
+from collections.abc import Callable
 from pathlib import Path
 
+import httpx2
 import pytest
 from pydantic import ValidationError
 
@@ -464,6 +466,33 @@ def test_guess_format_non_utf8_xml(tmp_path: Path) -> None:
     path = tmp_path / "model.xml"
     path.write_bytes('<?xml version="1.0"?>\n<sbml name="é">'.encode("latin-1"))
     assert Omex.guess_format(path) == EntryFormat.SBML.value
+
+
+#: the `serve` fixture, which lets the shared client answer with a handler
+Serve = Callable[[Callable[[httpx2.Request], httpx2.Response]], None]
+
+
+def test_from_url_follows_redirect(data_directory: Path, serve: Serve) -> None:
+    """An archive behind a redirect is downloaded and read, as on GitHub."""
+    content = (data_directory / "omex" / SHOWCASE_OMEX).read_bytes()
+
+    def handler(request: httpx2.Request) -> httpx2.Response:
+        if request.url.host == "github.com":
+            return httpx2.Response(
+                302, headers={"Location": "https://objects.example.org/a.omex"}
+            )
+        return httpx2.Response(200, content=content)
+
+    serve(handler)
+    omex = Omex.from_url("https://github.com/a/b/releases/download/1/a.omex")
+    assert omex.manifest.entries
+
+
+def test_from_url_error_response(serve: Serve) -> None:
+    """An error response is an error, not an archive."""
+    serve(lambda request: httpx2.Response(404))
+    with pytest.raises(httpx2.HTTPStatusError):
+        Omex.from_url("https://example.org/missing.omex")
 
 
 @pytest.mark.parametrize("url", ["file:///etc/passwd", "ftp://example.org/a.omex"])

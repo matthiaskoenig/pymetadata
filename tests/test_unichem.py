@@ -1,12 +1,16 @@
 """Testing unichem."""
 
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
+import httpx2
 import pytest
-import requests
 
 from pymetadata.webservices.unichem import UnichemQuery, UnichemSource
+
+#: the `serve` fixture, which lets the shared client answer with a handler
+Serve = Callable[[Callable[[httpx2.Request], httpx2.Response]], None]
 
 
 def test_source_from_dict_current_fields() -> None:
@@ -101,20 +105,14 @@ def test_query_xref_for_inchikey_cache(tmp_path: Path) -> None:
     assert len(xrefs1) == len(xrefs2)
 
 
-def test_query_xrefs_server_error(tmp_path: Path, monkeypatch: Any) -> None:
+def test_query_xrefs_server_error(
+    tmp_path: Path, monkeypatch: Any, serve: Serve
+) -> None:
     """Test that a server error does not surface as a JSONDecodeError.
 
     The UniChem service intermittently answers with a HTML error page, see #73.
     """
     html_error = "<!doctype html><html lang='en'>500 Internal Server Error</html>"
-
-    class FakeResponse:
-        status_code = 500
-        text = html_error
-        content = html_error.encode()
-
-        def json(self) -> Any:
-            raise requests.exceptions.JSONDecodeError("Expecting value", html_error, 0)
 
     # the sources are not the subject here, they must not be queried
     monkeypatch.setattr(
@@ -122,11 +120,8 @@ def test_query_xrefs_server_error(tmp_path: Path, monkeypatch: Any) -> None:
         "sources",
         {1: UnichemSource(sourceID=1, name="chembl", baseIdUrl="https://x.org/")},
     )
-    # the queries go through `get_json`, which uses the session of `webservice`
-    monkeypatch.setattr(
-        "pymetadata.webservices.webservice.get_session",
-        lambda: type("S", (), {"get": lambda self, url, **kw: FakeResponse()})(),
-    )
+    # the queries go through `get_json`, which uses the client of `webservice`
+    serve(lambda request: httpx2.Response(500, html=html_error))
 
     xrefs = UnichemQuery(cache=False, cache_path=tmp_path).query_xrefs_for_inchikey(
         inchikey="NGBFQHCMQULJNZ-UHFFFAOYSA-N"
