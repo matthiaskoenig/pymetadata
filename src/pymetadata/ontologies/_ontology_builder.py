@@ -41,7 +41,7 @@ from typing import TYPE_CHECKING
 
 from pymetadata import ONTOLOGY_DIR, RESOURCES_DIR
 from pymetadata._files import set_regular_file_mode
-from pymetadata.webservices.webservice import get_session
+from pymetadata.webservices.webservice import get_client
 
 if TYPE_CHECKING:
     from pronto.ontology import Ontology as ProntoOntology
@@ -193,7 +193,7 @@ ontology_files: dict[str, OntologyFile] = {
 def update_ontology_file(ofile: OntologyFile) -> None:
     """Download one ontology and store it gzipped in the resources.
 
-    The download is streamed through the shared session of the web services
+    The download is streamed through the shared client of the web services
     and gzipped into a temporary file next to the stored ontology, which then
     replaces it. An interrupted download therefore keeps the previous file.
 
@@ -201,7 +201,7 @@ def update_ontology_file(ofile: OntologyFile) -> None:
         ofile: ontology to download
 
     Raises:
-        requests.RequestException: if the download fails
+        httpx2.HTTPError: if the download fails
     """
     oid = ofile.id
     logger.info("Update ontology: `%s`", oid)
@@ -215,13 +215,13 @@ def update_ontology_file(ofile: OntologyFile) -> None:
         ) as f_tmp:
             temporary_path = Path(f_tmp.name)
             with (
-                get_session().get(ofile.source, stream=True) as r,
+                get_client().stream("GET", ofile.source) as r,
                 gzip.GzipFile(
                     filename=f"{oid.lower()}.owl", fileobj=f_tmp, mode="wb"
                 ) as f_out,
             ):
                 r.raise_for_status()
-                for chunk in r.iter_content(chunk_size=8192):
+                for chunk in r.iter_bytes(chunk_size=8192):
                     f_out.write(chunk)
         set_regular_file_mode(temporary_path)
         temporary_path.replace(gzip_path)

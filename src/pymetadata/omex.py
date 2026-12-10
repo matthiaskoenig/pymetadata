@@ -92,7 +92,7 @@ from pymetadata._core_bridge import (
     write_archive_to_path,
 )
 from pymetadata._files import set_regular_file_mode
-from pymetadata.webservices.webservice import get_session
+from pymetadata.webservices.webservice import get_client
 
 if TYPE_CHECKING:
     from pymetadata_core import Archive
@@ -1070,7 +1070,7 @@ class Omex:
 
         Raises:
             ValueError: if the url is not an http or https url
-            requests.RequestException: if the archive could not be downloaded
+            httpx2.HTTPError: if the archive could not be downloaded
 
         Example:
             ```python
@@ -1093,10 +1093,10 @@ class Omex:
             # streamed, so a large archive is not held in memory
             with (
                 os.fdopen(fd, "wb") as tmp,
-                get_session().get(omex_url, stream=True) as response,
+                get_client().stream("GET", omex_url) as response,
             ):
                 response.raise_for_status()
-                for chunk in response.iter_content(chunk_size=1 << 16):
+                for chunk in response.iter_bytes(chunk_size=1 << 16):
                     tmp.write(chunk)
             return Omex.from_omex(tmp_path, password=password)
         finally:

@@ -2,9 +2,10 @@
 
 The queried services (identifiers.org, OLS, ChEBI, UniChem) answer with a
 transient error every now and then, e.g., a HTML error page with status 500
-instead of the expected JSON. `get_session` provides a shared `requests.Session`
-which retries these responses with an exponential backoff and applies a default
-timeout, so that a single hiccup of a service does not fail the query.
+instead of the expected JSON. `get_client` provides a shared `httpx2.Client`
+which retries these responses with an exponential backoff, follows redirects
+and applies a default timeout, so that a single hiccup of a service does not
+fail the query.
 
 ```python
 from pymetadata.webservices.webservice import get_json
@@ -20,12 +21,12 @@ parsed; `get_json` does that and the callers fall back to their cache, see
 `pymetadata.cache`.
 """
 
+import email.utils
 import logging
+import time
 from typing import Any
 
-import requests
-from requests.adapters import HTTPAdapter
-from urllib3.util.retry import Retry
+import httpx2
 
 logger = logging.getLogger(__name__)
 
@@ -33,70 +34,154 @@ logger = logging.getLogger(__name__)
 RETRY_STATUS_CODES = (429, 500, 502, 503, 504)
 #: number of retries after the initial request
 RETRIES = 3
-#: `backoff_factor` seconds between the retries, doubled after every retry
+#: `backoff_factor` seconds before the first retry, doubled for every further retry
 BACKOFF_FACTOR = 0.5
+#: longest wait in seconds a `Retry-After` header of a response is followed for
+RETRY_AFTER_MAX = 60.0
 #: seconds to wait for a response
 TIMEOUT = 30
 
-_SESSION: requests.Session | None = None
+#: methods which are retried: they do not change anything on the server
+_IDEMPOTENT_METHODS = frozenset({"GET", "HEAD"})
+#: failures of the connection which are retried: a request which never reached
+#: the server or whose response broke off, never a url which is not valid
+_RETRIED_ERRORS = (
+    httpx2.TimeoutException,
+    httpx2.NetworkError,
+    httpx2.RemoteProtocolError,
+)
+
+_CLIENT: httpx2.Client | None = None
 
 
-class _TimeoutHTTPAdapter(HTTPAdapter):
-    """Adapter which applies a default timeout to every request."""
+def _retry_after(response: httpx2.Response) -> float:
+    """Get the seconds a response asks to wait before the next request.
 
-    def __init__(self, timeout: int = TIMEOUT, **kwargs: Any) -> None:
-        """Store the timeout used for requests without an explicit one."""
-        self.timeout = timeout
-        super().__init__(**kwargs)
-
-    def send(
-        self,
-        request: requests.PreparedRequest,
-        stream: bool = False,
-        timeout: Any = None,
-        verify: Any = True,
-        cert: Any = None,
-        proxies: Any = None,
-    ) -> requests.Response:
-        """Send the request, applying the default timeout if none is given."""
-        if timeout is None:
-            timeout = self.timeout
-        return super().send(
-            request,
-            stream=stream,
-            timeout=timeout,
-            verify=verify,
-            cert=cert,
-            proxies=proxies,
-        )
-
-
-def get_session() -> requests.Session:
-    """Get the shared session for the web service queries.
-
-    The session retries the transient responses in `RETRY_STATUS_CODES` and
-    times out after `TIMEOUT` seconds.
+    Args:
+        response: response with an optional `Retry-After` header, given either
+            in seconds or as an HTTP date
 
     Returns:
-        The shared session, created on first use.
+        The seconds to wait, 0 without a valid header, at most `RETRY_AFTER_MAX`.
     """
-    global _SESSION
-    if _SESSION is None:
-        retry = Retry(
-            total=RETRIES,
-            backoff_factor=BACKOFF_FACTOR,
-            status_forcelist=RETRY_STATUS_CODES,
-            allowed_methods=frozenset({"GET"}),
-            # the status is checked by the caller, do not raise here
-            raise_on_status=False,
-        )
-        adapter = _TimeoutHTTPAdapter(max_retries=retry)
-        session = requests.Session()
-        session.mount("https://", adapter)
-        session.mount("http://", adapter)
-        _SESSION = session
+    value = response.headers.get("Retry-After")
+    if not value:
+        return 0.0
+    try:
+        seconds = float(value)
+    except ValueError:
+        try:
+            date = email.utils.parsedate_to_datetime(value)
+        except (TypeError, ValueError):
+            return 0.0
+        seconds = date.timestamp() - time.time()
+    return min(max(seconds, 0.0), RETRY_AFTER_MAX)
 
-    return _SESSION
+
+class _RetryTransport(httpx2.BaseTransport):
+    """Transport which retries the transient failures of idempotent requests.
+
+    A request is retried after a failure of its connection and after a response
+    with a status in `RETRY_STATUS_CODES`. The last response is returned as it is,
+    the status is checked by the caller.
+    """
+
+    def __init__(
+        self,
+        transport: httpx2.BaseTransport,
+        retries: int = RETRIES,
+        backoff_factor: float = BACKOFF_FACTOR,
+    ) -> None:
+        """Wrap a transport.
+
+        Args:
+            transport: transport which sends the requests
+            retries: number of retries after the initial request
+            backoff_factor: seconds before the first retry, doubled for every
+                further retry
+        """
+        self.transport = transport
+        self.retries = retries
+        self.backoff_factor = backoff_factor
+
+    def handle_request(self, request: httpx2.Request) -> httpx2.Response:
+        """Send a request, retrying its transient failures.
+
+        Args:
+            request: request to send
+
+        Returns:
+            The response of the last attempt.
+
+        Raises:
+            httpx2.TransportError: if the last attempt fails to connect or to
+                read the response
+        """
+        if request.method not in _IDEMPOTENT_METHODS:
+            return self.transport.handle_request(request)
+
+        attempt = 0
+        while True:
+            delay = self.backoff_factor * 2**attempt
+            try:
+                response = self.transport.handle_request(request)
+            except _RETRIED_ERRORS as err:
+                if attempt == self.retries:
+                    raise
+                logger.debug("Retry %s after %s: %s", request.url, delay, err)
+            else:
+                if (
+                    attempt == self.retries
+                    or response.status_code not in RETRY_STATUS_CODES
+                ):
+                    return response
+                delay = max(delay, _retry_after(response))
+                response.close()
+                logger.debug(
+                    "Retry %s after %s: status %s",
+                    request.url,
+                    delay,
+                    response.status_code,
+                )
+            time.sleep(delay)
+            attempt += 1
+
+    def close(self) -> None:
+        """Close the wrapped transport."""
+        self.transport.close()
+
+
+def create_client(transport: httpx2.BaseTransport | None = None) -> httpx2.Client:
+    """Create a client configured for the web service queries.
+
+    The client retries the transient failures (`RETRY_STATUS_CODES`, a broken
+    connection), follows redirects and times out after `TIMEOUT` seconds.
+
+    Args:
+        transport: transport which sends the requests, the default sends them
+            over the network; a `httpx2.MockTransport` answers them in tests
+
+    Returns:
+        A new client, to be closed by the caller.
+    """
+    return httpx2.Client(
+        transport=_RetryTransport(transport or httpx2.HTTPTransport()),
+        timeout=TIMEOUT,
+        follow_redirects=True,
+    )
+
+
+def get_client() -> httpx2.Client:
+    """Get the shared client for the web service queries.
+
+    Returns:
+        The shared client, created with `create_client` on first use.
+    """
+    global _CLIENT
+    if _CLIENT is None:
+        _CLIENT = create_client()
+
+    return _CLIENT
 
 
 class WebserviceError(OSError):
@@ -116,6 +201,35 @@ class WebserviceNotFoundError(WebserviceError):
     """
 
 
+def _get(url: str, params: dict[str, str] | None) -> httpx2.Response:
+    """Query a url and check that the response is 200.
+
+    Args:
+        url: url to query
+        params: query parameters, encoded and appended to the url
+
+    Returns:
+        The response with status 200.
+
+    Raises:
+        WebserviceNotFoundError: if the service answers 404
+        WebserviceError: if the service cannot be reached or answers with a
+            status other than 200
+    """
+    logger.debug("Query: %s %s", url, params or "")
+    try:
+        response = get_client().get(url, params=params)
+    except (httpx2.HTTPError, httpx2.InvalidURL) as err:
+        # no network, DNS failure, timeout, too many retries, invalid url, ...
+        raise WebserviceError(f"Service is not reachable for '{url}': {err}") from err
+
+    if response.status_code == 404:
+        raise WebserviceNotFoundError(f"'404' response for: '{url}'")
+    if response.status_code != 200:
+        raise WebserviceError(f"'{response.status_code}' response for: '{url}'")
+    return response
+
+
 def get_json(url: str, params: dict[str, str] | None = None) -> Any:
     """Query a url and return the parsed JSON response.
 
@@ -131,18 +245,7 @@ def get_json(url: str, params: dict[str, str] | None = None) -> Any:
         WebserviceError: if the service cannot be reached, answers with a
             status other than 200, or does not answer with JSON
     """
-    logger.debug("Query: %s %s", url, params or "")
-    try:
-        response = get_session().get(url, params=params)
-    except requests.RequestException as err:
-        # no network, DNS failure, timeout, too many retries, ...
-        raise WebserviceError(f"Service is not reachable for '{url}': {err}") from err
-
-    if response.status_code == 404:
-        raise WebserviceNotFoundError(f"'404' response for: '{url}'")
-    if response.status_code != 200:
-        raise WebserviceError(f"'{response.status_code}' response for: '{url}'")
-
+    response = _get(url, params)
     try:
         return response.json()
     except ValueError as err:
@@ -165,15 +268,7 @@ def get_bytes(url: str, params: dict[str, str] | None = None) -> bytes:
         WebserviceError: if the service cannot be reached, answers with another
             status than 200, or does not answer with an svg image
     """
-    logger.debug("Query: %s %s", url, params or "")
-    try:
-        response = get_session().get(url, params=params)
-    except requests.RequestException as err:
-        raise WebserviceError(f"Service is not reachable for '{url}': {err}") from err
-    if response.status_code == 404:
-        raise WebserviceNotFoundError(f"'404' response for: '{url}'")
-    if response.status_code != 200:
-        raise WebserviceError(f"'{response.status_code}' response for: '{url}'")
+    response = _get(url, params)
     content_type = response.headers.get("Content-Type", "").lower()
     if not content_type.startswith("image/svg+xml"):
         raise WebserviceError(f"Response for '{url}' is no svg image: '{content_type}'")

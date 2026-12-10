@@ -26,7 +26,7 @@ Core data structures: annotations with their qualifiers, creators and cross refe
 
 ## pymetadata.webservices
 
-The services queried for the information which does not ship with the package. They share one session and the cache.
+The services queried for the information which does not ship with the package. They share one client and the cache.
 
 | module | description |
 | --- | --- |
@@ -35,7 +35,7 @@ The services queried for the information which does not ship with the package. T
 | [webservices.registry](webservices.registry.md) | The identifiers.org registry |
 | [webservices.unichem](webservices.unichem.md) | Substance cross references from UniChem |
 | [webservices.uniprot](webservices.uniprot.md) | Protein information from UniProt |
-| [webservices.webservice](webservices.webservice.md) | The shared HTTP session |
+| [webservices.webservice](webservices.webservice.md) | The shared HTTP client |
 
 ## pymetadata.ontologies
 
