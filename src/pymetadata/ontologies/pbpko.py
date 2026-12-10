@@ -2730,10 +2730,10 @@ class PBPKO(OntologyTerm):
     """fetus lifestage: A lifestage parameter representing the unborn offspring from the postembryonic stage until birth."""
 
     PBPKO_00334: "PBPKO"
-    """infant lifestage: A lifestage parameter representing a very young child, typically under one year of age."""
+    """infant lifestage: A lifestage parameter representing a very young child, typically from one month to under one year of age."""
 
     INFANT_LIFESTAGE: "PBPKO"
-    """infant lifestage: A lifestage parameter representing a very young child, typically under one year of age."""
+    """infant lifestage: A lifestage parameter representing a very young child, typically from one month to under one year of age."""
 
     PBPKO_00335: "PBPKO"
     """toddler lifestage: A lifestage parameter representing a young child, typically between one and three years old."""
@@ -3030,10 +3030,10 @@ class PBPKO(OntologyTerm):
     """gestational age: A physiological parameter representing the age of a pregnancy, typically measured in weeks."""
 
     PBPKO_00388: "PBPKO"
-    """gestational week: A physiological parameter representing the specific week of gestation."""
+    """gestational week: A physiological parameter representing the completed week of gestation, used as an index for gestation-dependent parameters."""
 
     GESTATIONAL_WEEK: "PBPKO"
-    """gestational week: A physiological parameter representing the specific week of gestation."""
+    """gestational week: A physiological parameter representing the completed week of gestation, used as an index for gestation-dependent parameters."""
 
     PBPKO_00389: "PBPKO"
     """maximum rate in fetus: A maximum rate (Vmax) of an enzyme catalysed reaction for a compound in fetus when the enzyme is saturated with substrate."""
@@ -4488,10 +4488,10 @@ class PBPKO(OntologyTerm):
     """bcrp."""
 
     PBPKO_01505: "PBPKO"
-    """nctp."""
+    """ntcp: A transporter representing the sodium-taurocholate cotransporting polypeptide, an uptake transporter of bile acids on the basolateral membrane of hepatocytes."""
 
-    NCTP: "PBPKO"
-    """nctp."""
+    NTCP: "PBPKO"
+    """ntcp: A transporter representing the sodium-taurocholate cotransporting polypeptide, an uptake transporter of bile acids on the basolateral membrane of hepatocytes."""
 
     PBPKO_01506: "PBPKO"
     """oct1."""
@@ -4516,6 +4516,24 @@ class PBPKO(OntologyTerm):
 
     OAT4: "PBPKO"
     """oat4."""
+
+    PBPKO_01510: "PBPKO"
+    """oatp1b1: An oatp representing organic anion transporting polypeptide 1B1, an uptake transporter on the basolateral membrane of hepatocytes."""
+
+    OATP1B1: "PBPKO"
+    """oatp1b1: An oatp representing organic anion transporting polypeptide 1B1, an uptake transporter on the basolateral membrane of hepatocytes."""
+
+    PBPKO_01511: "PBPKO"
+    """oatp2b1: An oatp representing organic anion transporting polypeptide 2B1, an uptake transporter expressed in the liver, intestine and other tissues."""
+
+    OATP2B1: "PBPKO"
+    """oatp2b1: An oatp representing organic anion transporting polypeptide 2B1, an uptake transporter expressed in the liver, intestine and other tissues."""
+
+    PBPKO_01512: "PBPKO"
+    """bsep: A transporter representing the bile salt export pump, an efflux transporter on the canalicular membrane of hepatocytes."""
+
+    BSEP: "PBPKO"
+    """bsep: A transporter representing the bile salt export pump, an efflux transporter on the canalicular membrane of hepatocytes."""
 
     PBPKO_02001: "PBPKO"
     """bile compartment: A compartment representing the bile storage"""
@@ -4554,34 +4572,34 @@ class PBPKO(OntologyTerm):
     """glomerulus compartment: A part of kidney compartment in the model representing glomerulus in the body"""
 
     PBPKO_02007: "PBPKO"
-    """menstrual plasma compartment: A compartment representing menstrual plasma"""
+    """menstrual plasma compartment: A plasma compartment representing the plasma lost through menstruation."""
 
     MENSTRUAL_PLASMA_COMPARTMENT: "PBPKO"
-    """menstrual plasma compartment: A compartment representing menstrual plasma"""
+    """menstrual plasma compartment: A plasma compartment representing the plasma lost through menstruation."""
 
     PBPKO_02008: "PBPKO"
-    """kidney rest lumen compartment: A compartment representing rest of the lumen of kidney."""
+    """kidney rest lumen compartment: A kidney compartment representing the kidney lumen other than the proximal tubule lumen."""
 
     KIDNEY_REST_LUMEN_COMPARTMENT: "PBPKO"
-    """kidney rest lumen compartment: A compartment representing rest of the lumen of kidney."""
+    """kidney rest lumen compartment: A kidney compartment representing the kidney lumen other than the proximal tubule lumen."""
 
     PBPKO_02009: "PBPKO"
-    """kidney proximal tubule tissue compartment: A compartment representing rest of the tissue of kidney."""
+    """kidney proximal tubule tissue compartment: A kidney compartment representing the tissue of the kidney proximal tubule."""
 
     KIDNEY_PROXIMAL_TUBULE_TISSUE_COMPARTMENT: "PBPKO"
-    """kidney proximal tubule tissue compartment: A compartment representing rest of the tissue of kidney."""
+    """kidney proximal tubule tissue compartment: A kidney compartment representing the tissue of the kidney proximal tubule."""
 
     PBPKO_02010: "PBPKO"
-    """liver extracellular compartment: A compartment representing vascular and interstitial space of the liver."""
+    """liver extracellular compartment: A liver compartment representing the extracellular (vascular and interstitial) space of the liver."""
 
     LIVER_EXTRACELLULAR_COMPARTMENT: "PBPKO"
-    """liver extracellular compartment: A compartment representing vascular and interstitial space of the liver."""
+    """liver extracellular compartment: A liver compartment representing the extracellular (vascular and interstitial) space of the liver."""
 
     PBPKO_02011: "PBPKO"
-    """liver intracellular space compartment: A compartment representing intracellular space of the liver."""
+    """liver intracellular compartment: A liver compartment representing the intracellular space of the liver."""
 
-    LIVER_INTRACELLULAR_SPACE_COMPARTMENT: "PBPKO"
-    """liver intracellular space compartment: A compartment representing intracellular space of the liver."""
+    LIVER_INTRACELLULAR_COMPARTMENT: "PBPKO"
+    """liver intracellular compartment: A liver compartment representing the intracellular space of the liver."""
 
     PBPKO_02012: "PBPKO"
     """gastro intestinal tract compartment: A digestive system compartment representing the gastro-intestinal tract"""
@@ -4594,6 +4612,30 @@ class PBPKO(OntologyTerm):
 
     GONAD_COMPARTMENT: "PBPKO"
     """gonad compartment: A compartment representing gonads."""
+
+    PBPKO_02014: "PBPKO"
+    """metallothionein compartment: A compartment that represents the pool of a chemical bound to metallothionein."""
+
+    METALLOTHIONEIN_COMPARTMENT: "PBPKO"
+    """metallothionein compartment: A compartment that represents the pool of a chemical bound to metallothionein."""
+
+    PBPKO_02015: "PBPKO"
+    """kidney proximal tubule lumen compartment: A kidney compartment representing the lumen of the kidney proximal tubule."""
+
+    KIDNEY_PROXIMAL_TUBULE_LUMEN_COMPARTMENT: "PBPKO"
+    """kidney proximal tubule lumen compartment: A kidney compartment representing the lumen of the kidney proximal tubule."""
+
+    PBPKO_02016: "PBPKO"
+    """kidney rest tissue compartment: A kidney compartment representing the kidney tissue other than the proximal tubule tissue."""
+
+    KIDNEY_REST_TISSUE_COMPARTMENT: "PBPKO"
+    """kidney rest tissue compartment: A kidney compartment representing the kidney tissue other than the proximal tubule tissue."""
+
+    PBPKO_02017: "PBPKO"
+    """menstrual blood compartment: A blood compartment representing the blood lost through menstruation."""
+
+    MENSTRUAL_BLOOD_COMPARTMENT: "PBPKO"
+    """menstrual blood compartment: A blood compartment representing the blood lost through menstruation."""
 
     PBPKO_03001: "PBPKO"
     """intrinsic gastric emptying rate: The absorption rate constant parameter representing the intrinsic rate of the chemical release from stomach to lumen or the jejunum segment"""
@@ -5038,6 +5080,320 @@ class PBPKO(OntologyTerm):
 
     FRACTION_UNBOUND_KIDNEY_PROXIMAL_TUBULE: "PBPKO"
     """fraction unbound kidney proximal tubule: An unbound fraction parameter specifically for the kidney proximal tubule."""
+
+    PBPKO_03079: "PBPKO"
+    """kinetic emptying rate to the colon: A biochemical parameter that is the first-order rate constant governing release of the chemical into the colon."""
+
+    KINETIC_EMPTYING_RATE_TO_THE_COLON: "PBPKO"
+    """kinetic emptying rate to the colon: A biochemical parameter that is the first-order rate constant governing release of the chemical into the colon."""
+
+    PBPKO_03080: "PBPKO"
+    """transfer rate to hair: A biochemical parameter that is the first-order rate constant governing transfer of the chemical from blood into the hair compartment."""
+
+    TRANSFER_RATE_TO_HAIR: "PBPKO"
+    """transfer rate to hair: A biochemical parameter that is the first-order rate constant governing transfer of the chemical from blood into the hair compartment."""
+
+    PBPKO_03081: "PBPKO"
+    """whole body elimination rate: A biochemical parameter that is the rate constant representing total elimination of the chemical from the body, computed as the sum of all elimination transfers."""
+
+    WHOLE_BODY_ELIMINATION_RATE: "PBPKO"
+    """whole body elimination rate: A biochemical parameter that is the rate constant representing total elimination of the chemical from the body, computed as the sum of all elimination transfers."""
+
+    PBPKO_03082: "PBPKO"
+    """whole body elimination rate excluding hair: A biochemical parameter that is the rate constant representing total elimination of the chemical from the body, computed as the sum of all elimination transfers other than transfer to hair."""
+
+    WHOLE_BODY_ELIMINATION_RATE_EXCLUDING_HAIR: "PBPKO"
+    """whole body elimination rate excluding hair: A biochemical parameter that is the rate constant representing total elimination of the chemical from the body, computed as the sum of all elimination transfers other than transfer to hair."""
+
+    PBPKO_03083: "PBPKO"
+    """whole body burden blood constant ratio: A biochemical parameter that is the constant ratio of whole-body chemical burden to the concentration of the chemical in blood."""
+
+    WHOLE_BODY_BURDEN_BLOOD_CONSTANT_RATIO: "PBPKO"
+    """whole body burden blood constant ratio: A biochemical parameter that is the constant ratio of whole-body chemical burden to the concentration of the chemical in blood."""
+
+    PBPKO_03084: "PBPKO"
+    """fraction of GI tract cadmium retained in epithelium: A biochemical parameter that is the proportion of cadmium entering the gastrointestinal tract that is retained in the gastrointestinal epithelium."""
+
+    FRACTION_OF_GI_TRACT_CADMIUM_RETAINED_IN_EPITHELIUM: "PBPKO"
+    """fraction of GI tract cadmium retained in epithelium: A biochemical parameter that is the proportion of cadmium entering the gastrointestinal tract that is retained in the gastrointestinal epithelium."""
+
+    PBPKO_03085: "PBPKO"
+    """fraction of uptake pool transferred to blood pool B4: A biochemical parameter that is the proportion of the chemical in the uptake pool that is transferred to blood pool B4."""
+
+    FRACTION_OF_UPTAKE_POOL_TRANSFERRED_TO_BLOOD_POOL_B4: "PBPKO"
+    """fraction of uptake pool transferred to blood pool B4: A biochemical parameter that is the proportion of the chemical in the uptake pool that is transferred to blood pool B4."""
+
+    PBPKO_03086: "PBPKO"
+    """rate of transfer of Cd in B1 to blood B2: A biochemical parameter that is the rate constant governing transfer of cadmium from blood pool B1 to blood pool B2."""
+
+    RATE_OF_TRANSFER_OF_CD_IN_B1_TO_BLOOD_B2: "PBPKO"
+    """rate of transfer of Cd in B1 to blood B2: A biochemical parameter that is the rate constant governing transfer of cadmium from blood pool B1 to blood pool B2."""
+
+    PBPKO_03087: "PBPKO"
+    """transfer rate from blood pool B2 to blood pool B3: A biochemical parameter that is the rate constant governing transfer of the chemical from blood pool B2 to blood pool B3."""
+
+    TRANSFER_RATE_FROM_BLOOD_POOL_B2_TO_BLOOD_POOL_B3: "PBPKO"
+    """transfer rate from blood pool B2 to blood pool B3: A biochemical parameter that is the rate constant governing transfer of the chemical from blood pool B2 to blood pool B3."""
+
+    PBPKO_03088: "PBPKO"
+    """transfer rate of cadmium in the GI tract to uptake pool: A biochemical parameter that is the rate constant governing transfer of cadmium from the gastrointestinal tract to the uptake pool."""
+
+    TRANSFER_RATE_OF_CADMIUM_IN_THE_GI_TRACT_TO_UPTAKE_POOL: "PBPKO"
+    """transfer rate of cadmium in the GI tract to uptake pool: A biochemical parameter that is the rate constant governing transfer of cadmium from the gastrointestinal tract to the uptake pool."""
+
+    PBPKO_03089: "PBPKO"
+    """transfer rate from blood to other tissues: A biochemical parameter that is the first-order rate constant governing transfer of the chemical from blood to other tissues."""
+
+    TRANSFER_RATE_FROM_BLOOD_TO_OTHER_TISSUES: "PBPKO"
+    """transfer rate from blood to other tissues: A biochemical parameter that is the first-order rate constant governing transfer of the chemical from blood to other tissues."""
+
+    PBPKO_03090: "PBPKO"
+    """transfer rate from other tissues to blood: A biochemical parameter that is the first-order rate constant governing transfer of the chemical from other tissues to blood."""
+
+    TRANSFER_RATE_FROM_OTHER_TISSUES_TO_BLOOD: "PBPKO"
+    """transfer rate from other tissues to blood: A biochemical parameter that is the first-order rate constant governing transfer of the chemical from other tissues to blood."""
+
+    PBPKO_03091: "PBPKO"
+    """transfer rate from blood to kidney: A biochemical parameter that is the first-order rate constant governing transfer of the chemical from blood to the kidney."""
+
+    TRANSFER_RATE_FROM_BLOOD_TO_KIDNEY: "PBPKO"
+    """transfer rate from blood to kidney: A biochemical parameter that is the first-order rate constant governing transfer of the chemical from blood to the kidney."""
+
+    PBPKO_03092: "PBPKO"
+    """red blood cell plasma diffusion rate constant: A biochemical parameter that is the rate constant governing diffusive exchange of the chemical between red blood cells and plasma."""
+
+    RED_BLOOD_CELL_PLASMA_DIFFUSION_RATE_CONSTANT: "PBPKO"
+    """red blood cell plasma diffusion rate constant: A biochemical parameter that is the rate constant governing diffusive exchange of the chemical between red blood cells and plasma."""
+
+    PBPKO_03093: "PBPKO"
+    """transfer rate constant from lung to total systemic circulation: A biochemical parameter that is the first-order rate constant governing transfer of the chemical from the lung to the total systemic circulation."""
+
+    TRANSFER_RATE_CONSTANT_FROM_LUNG_TO_TOTAL_SYSTEMIC_CIRCULATION: "PBPKO"
+    """transfer rate constant from lung to total systemic circulation: A biochemical parameter that is the first-order rate constant governing transfer of the chemical from the lung to the total systemic circulation."""
+
+    PBPKO_03094: "PBPKO"
+    """transfer rate constant from lung to GI: A biochemical parameter that is the first-order rate constant governing transfer of the chemical from the lung to the gastrointestinal tract."""
+
+    TRANSFER_RATE_CONSTANT_FROM_LUNG_TO_GI: "PBPKO"
+    """transfer rate constant from lung to GI: A biochemical parameter that is the first-order rate constant governing transfer of the chemical from the lung to the gastrointestinal tract."""
+
+    PBPKO_03095: "PBPKO"
+    """absorbed fraction in gut lumen transfered to intestine tissue: A biochemical parameter that is the proportion of the chemical absorbed in the gut lumen that is transferred to intestine tissue."""
+
+    ABSORBED_FRACTION_IN_GUT_LUMEN_TRANSFERED_TO_INTESTINE_TISSUE: "PBPKO"
+    """absorbed fraction in gut lumen transfered to intestine tissue: A biochemical parameter that is the proportion of the chemical absorbed in the gut lumen that is transferred to intestine tissue."""
+
+    PBPKO_03096: "PBPKO"
+    """transfer rate constant from intestine to total systemic uptake: A biochemical parameter that is the first-order rate constant governing transfer of the chemical from the intestine to total systemic uptake."""
+
+    TRANSFER_RATE_CONSTANT_FROM_INTESTINE_TO_TOTAL_SYSTEMIC_UPTAKE: "PBPKO"
+    """transfer rate constant from intestine to total systemic uptake: A biochemical parameter that is the first-order rate constant governing transfer of the chemical from the intestine to total systemic uptake."""
+
+    PBPKO_03097: "PBPKO"
+    """fraction of total systemic chemical uptake to the metallothionein: A biochemical parameter that is the proportion of total systemic chemical uptake that becomes bound to metallothionein."""
+
+    FRACTION_OF_TOTAL_SYSTEMIC_CHEMICAL_UPTAKE_TO_THE_METALLOTHIONEIN: "PBPKO"
+    """fraction of total systemic chemical uptake to the metallothionein: A biochemical parameter that is the proportion of total systemic chemical uptake that becomes bound to metallothionein."""
+
+    PBPKO_03098: "PBPKO"
+    """maximum chemical flux into the metallothionein: A biochemical parameter that is the maximum rate of chemical flux into the metallothionein pool."""
+
+    MAXIMUM_CHEMICAL_FLUX_INTO_THE_METALLOTHIONEIN: "PBPKO"
+    """maximum chemical flux into the metallothionein: A biochemical parameter that is the maximum rate of chemical flux into the metallothionein pool."""
+
+    PBPKO_03099: "PBPKO"
+    """turnover rate constant for MT bound chemical: A biochemical parameter that is the first-order rate constant governing turnover of metallothionein-bound chemical."""
+
+    TURNOVER_RATE_CONSTANT_FOR_MT_BOUND_CHEMICAL: "PBPKO"
+    """turnover rate constant for MT bound chemical: A biochemical parameter that is the first-order rate constant governing turnover of metallothionein-bound chemical."""
+
+    PBPKO_03100: "PBPKO"
+    """first order kinetic constant rate: A biochemical parameter that is the first-order rate constant governing a kinetic process in the model."""
+
+    FIRST_ORDER_KINETIC_CONSTANT_RATE: "PBPKO"
+    """first order kinetic constant rate: A biochemical parameter that is the first-order rate constant governing a kinetic process in the model."""
+
+    PBPKO_03101: "PBPKO"
+    """first order turnover kinetic constant rate: A biochemical parameter that is the first-order rate constant governing a turnover process in the model."""
+
+    FIRST_ORDER_TURNOVER_KINETIC_CONSTANT_RATE: "PBPKO"
+    """first order turnover kinetic constant rate: A biochemical parameter that is the first-order rate constant governing a turnover process in the model."""
+
+    PBPKO_03102: "PBPKO"
+    """first order transfer kinetic constant rate: A biochemical parameter that is the first-order rate constant governing a transfer process between two compartments of the model."""
+
+    FIRST_ORDER_TRANSFER_KINETIC_CONSTANT_RATE: "PBPKO"
+    """first order transfer kinetic constant rate: A biochemical parameter that is the first-order rate constant governing a transfer process between two compartments of the model."""
+
+    PBPKO_03103: "PBPKO"
+    """first order kinetic constant rate from plasma to rest of body: A biochemical parameter that is the first-order rate constant governing transfer of the chemical from plasma to the rest of the body."""
+
+    FIRST_ORDER_KINETIC_CONSTANT_RATE_FROM_PLASMA_TO_REST_OF_BODY: "PBPKO"
+    """first order kinetic constant rate from plasma to rest of body: A biochemical parameter that is the first-order rate constant governing transfer of the chemical from plasma to the rest of the body."""
+
+    PBPKO_03104: "PBPKO"
+    """first order kinetic constant rate from rest of body to plasma: A biochemical parameter that is the first-order rate constant governing transfer of the chemical from the rest of the body to plasma."""
+
+    FIRST_ORDER_KINETIC_CONSTANT_RATE_FROM_REST_OF_BODY_TO_PLASMA: "PBPKO"
+    """first order kinetic constant rate from rest of body to plasma: A biochemical parameter that is the first-order rate constant governing transfer of the chemical from the rest of the body to plasma."""
+
+    PBPKO_03105: "PBPKO"
+    """first order kinetic constant rate from plasma to feces: A biochemical parameter that is the first-order rate constant governing transfer of the chemical from plasma to feces."""
+
+    FIRST_ORDER_KINETIC_CONSTANT_RATE_FROM_PLASMA_TO_FECES: "PBPKO"
+    """first order kinetic constant rate from plasma to feces: A biochemical parameter that is the first-order rate constant governing transfer of the chemical from plasma to feces."""
+
+    PBPKO_03106: "PBPKO"
+    """first order kinetic constant rate from plasma to liver: A biochemical parameter that is the first-order rate constant governing transfer of the chemical from plasma to the liver."""
+
+    FIRST_ORDER_KINETIC_CONSTANT_RATE_FROM_PLASMA_TO_LIVER: "PBPKO"
+    """first order kinetic constant rate from plasma to liver: A biochemical parameter that is the first-order rate constant governing transfer of the chemical from plasma to the liver."""
+
+    PBPKO_03107: "PBPKO"
+    """first order kinetic constant rate from plasma to red blood cells: A biochemical parameter that is the first-order rate constant governing transfer of the chemical from plasma to red blood cells."""
+
+    FIRST_ORDER_KINETIC_CONSTANT_RATE_FROM_PLASMA_TO_RED_BLOOD_CELLS: "PBPKO"
+    """first order kinetic constant rate from plasma to red blood cells: A biochemical parameter that is the first-order rate constant governing transfer of the chemical from plasma to red blood cells."""
+
+    PBPKO_03108: "PBPKO"
+    """first order kinetic constant rate from liver to plasma: A biochemical parameter that is the first-order rate constant governing transfer of the chemical from the liver to plasma."""
+
+    FIRST_ORDER_KINETIC_CONSTANT_RATE_FROM_LIVER_TO_PLASMA: "PBPKO"
+    """first order kinetic constant rate from liver to plasma: A biochemical parameter that is the first-order rate constant governing transfer of the chemical from the liver to plasma."""
+
+    PBPKO_03109: "PBPKO"
+    """first order kinetic constant rate from liver to metallothionein pool: A biochemical parameter that is the first-order rate constant governing transfer of the chemical from the liver to the metallothionein pool."""
+
+    FIRST_ORDER_KINETIC_CONSTANT_RATE_FROM_LIVER_TO_METALLOTHIONEIN_POOL: "PBPKO"
+    """first order kinetic constant rate from liver to metallothionein pool: A biochemical parameter that is the first-order rate constant governing transfer of the chemical from the liver to the metallothionein pool."""
+
+    PBPKO_03110: "PBPKO"
+    """first order kinetic constant rate from liver to feces: A biochemical parameter that is the first-order rate constant governing transfer of the chemical from the liver to feces."""
+
+    FIRST_ORDER_KINETIC_CONSTANT_RATE_FROM_LIVER_TO_FECES: "PBPKO"
+    """first order kinetic constant rate from liver to feces: A biochemical parameter that is the first-order rate constant governing transfer of the chemical from the liver to feces."""
+
+    PBPKO_03111: "PBPKO"
+    """first order kinetic constant rate from plasma to metallothionein pool: A biochemical parameter that is the first-order rate constant governing transfer of the chemical from plasma to the metallothionein pool."""
+
+    FIRST_ORDER_KINETIC_CONSTANT_RATE_FROM_PLASMA_TO_METALLOTHIONEIN_POOL: "PBPKO"
+    """first order kinetic constant rate from plasma to metallothionein pool: A biochemical parameter that is the first-order rate constant governing transfer of the chemical from plasma to the metallothionein pool."""
+
+    PBPKO_03112: "PBPKO"
+    """first order kinetic constant rate from red blood cells to metallothionein pool: A biochemical parameter that is the first-order rate constant governing transfer of the chemical from red blood cells to the metallothionein pool."""
+
+    FIRST_ORDER_KINETIC_CONSTANT_RATE_FROM_RED_BLOOD_CELLS_TO_METALLOTHIONEIN_POOL: (
+        "PBPKO"
+    )
+    """first order kinetic constant rate from red blood cells to metallothionein pool: A biochemical parameter that is the first-order rate constant governing transfer of the chemical from red blood cells to the metallothionein pool."""
+
+    PBPKO_03113: "PBPKO"
+    """first order kinetic constant rate from kidney to plasma: A biochemical parameter that is the first-order rate constant governing transfer of the chemical from the kidney to plasma."""
+
+    FIRST_ORDER_KINETIC_CONSTANT_RATE_FROM_KIDNEY_TO_PLASMA: "PBPKO"
+    """first order kinetic constant rate from kidney to plasma: A biochemical parameter that is the first-order rate constant governing transfer of the chemical from the kidney to plasma."""
+
+    PBPKO_03114: "PBPKO"
+    """diffusive medium cell exchange flux: A biochemical parameter that is the diffusive flux of the chemical between the culture medium and the cells."""
+
+    DIFFUSIVE_MEDIUM_CELL_EXCHANGE_FLUX: "PBPKO"
+    """diffusive medium cell exchange flux: A biochemical parameter that is the diffusive flux of the chemical between the culture medium and the cells."""
+
+    PBPKO_03115: "PBPKO"
+    """diffusive medium polystyrene exchange flux: A biochemical parameter that is the diffusive flux of the chemical between the culture medium and the polystyrene of the culture vessel."""
+
+    DIFFUSIVE_MEDIUM_POLYSTYRENE_EXCHANGE_FLUX: "PBPKO"
+    """diffusive medium polystyrene exchange flux: A biochemical parameter that is the diffusive flux of the chemical between the culture medium and the polystyrene of the culture vessel."""
+
+    PBPKO_03116: "PBPKO"
+    """diffusive medium air exchange flux: A biochemical parameter that is the diffusive flux of the chemical between the culture medium and the overlying air."""
+
+    DIFFUSIVE_MEDIUM_AIR_EXCHANGE_FLUX: "PBPKO"
+    """diffusive medium air exchange flux: A biochemical parameter that is the diffusive flux of the chemical between the culture medium and the overlying air."""
+
+    PBPKO_03117: "PBPKO"
+    """diffusion distance in the polystyrene: A physicochemical parameter that is the distance over which the chemical diffuses within the polystyrene of the culture vessel."""
+
+    DIFFUSION_DISTANCE_IN_THE_POLYSTYRENE: "PBPKO"
+    """diffusion distance in the polystyrene: A physicochemical parameter that is the distance over which the chemical diffuses within the polystyrene of the culture vessel."""
+
+    PBPKO_03118: "PBPKO"
+    """temperature degC: A parameter that is the temperature of the in vitro system, expressed in degrees Celsius."""
+
+    TEMPERATURE_DEGC: "PBPKO"
+    """temperature degC: A parameter that is the temperature of the in vitro system, expressed in degrees Celsius."""
+
+    PBPKO_03119: "PBPKO"
+    """transfer rate: A biochemical parameter representing the amount of compound transferred from one compartment to another per unit time."""
+
+    TRANSFER_RATE: "PBPKO"
+    """transfer rate: A biochemical parameter representing the amount of compound transferred from one compartment to another per unit time."""
+
+    PBPKO_03120: "PBPKO"
+    """transporter clearance rate: A clearance rate representing the volume of biological fluid cleared of a compound per unit time by transporter-mediated transport across cell membranes."""
+
+    TRANSPORTER_CLEARANCE_RATE: "PBPKO"
+    """transporter clearance rate: A clearance rate representing the volume of biological fluid cleared of a compound per unit time by transporter-mediated transport across cell membranes."""
+
+    PBPKO_03121: "PBPKO"
+    """hepatic transporter clearance rate: A transporter clearance rate representing the total transporter-mediated clearance of a compound in the liver."""
+
+    HEPATIC_TRANSPORTER_CLEARANCE_RATE: "PBPKO"
+    """hepatic transporter clearance rate: A transporter clearance rate representing the total transporter-mediated clearance of a compound in the liver."""
+
+    PBPKO_03122: "PBPKO"
+    """hepatic oatp1b1 transporter clearance rate: A transporter clearance rate representing the clearance of a compound in the liver mediated by OATP1B1."""
+
+    HEPATIC_OATP1B1_TRANSPORTER_CLEARANCE_RATE: "PBPKO"
+    """hepatic oatp1b1 transporter clearance rate: A transporter clearance rate representing the clearance of a compound in the liver mediated by OATP1B1."""
+
+    PBPKO_03123: "PBPKO"
+    """hepatic oatp2b1 transporter clearance rate: A transporter clearance rate representing the clearance of a compound in the liver mediated by OATP2B1."""
+
+    HEPATIC_OATP2B1_TRANSPORTER_CLEARANCE_RATE: "PBPKO"
+    """hepatic oatp2b1 transporter clearance rate: A transporter clearance rate representing the clearance of a compound in the liver mediated by OATP2B1."""
+
+    PBPKO_03124: "PBPKO"
+    """hepatic ntcp transporter clearance rate: A transporter clearance rate representing the clearance of a compound in the liver mediated by NTCP."""
+
+    HEPATIC_NTCP_TRANSPORTER_CLEARANCE_RATE: "PBPKO"
+    """hepatic ntcp transporter clearance rate: A transporter clearance rate representing the clearance of a compound in the liver mediated by NTCP."""
+
+    PBPKO_03125: "PBPKO"
+    """hepatic bsep transporter clearance rate: A transporter clearance rate representing the excretion of a compound from the liver into bile mediated by BSEP."""
+
+    HEPATIC_BSEP_TRANSPORTER_CLEARANCE_RATE: "PBPKO"
+    """hepatic bsep transporter clearance rate: A transporter clearance rate representing the excretion of a compound from the liver into bile mediated by BSEP."""
+
+    PBPKO_03126: "PBPKO"
+    """renal transporter clearance rate: A transporter clearance rate representing the total transporter-mediated clearance of a compound in the kidney."""
+
+    RENAL_TRANSPORTER_CLEARANCE_RATE: "PBPKO"
+    """renal transporter clearance rate: A transporter clearance rate representing the total transporter-mediated clearance of a compound in the kidney."""
+
+    PBPKO_03127: "PBPKO"
+    """renal oat1 transporter clearance rate: A transporter clearance rate representing the clearance of a compound in the kidney mediated by OAT1."""
+
+    RENAL_OAT1_TRANSPORTER_CLEARANCE_RATE: "PBPKO"
+    """renal oat1 transporter clearance rate: A transporter clearance rate representing the clearance of a compound in the kidney mediated by OAT1."""
+
+    PBPKO_03128: "PBPKO"
+    """renal oat3 transporter clearance rate: A transporter clearance rate representing the clearance of a compound in the kidney mediated by OAT3."""
+
+    RENAL_OAT3_TRANSPORTER_CLEARANCE_RATE: "PBPKO"
+    """renal oat3 transporter clearance rate: A transporter clearance rate representing the clearance of a compound in the kidney mediated by OAT3."""
+
+    PBPKO_03129: "PBPKO"
+    """renal oat4 transporter clearance rate: A transporter clearance rate representing the clearance of a compound in the kidney mediated by OAT4."""
+
+    RENAL_OAT4_TRANSPORTER_CLEARANCE_RATE: "PBPKO"
+    """renal oat4 transporter clearance rate: A transporter clearance rate representing the clearance of a compound in the kidney mediated by OAT4."""
+
+    PBPKO_03130: "PBPKO"
+    """intestinal apparent permeability: An apparent permeability representing the apparent permeability of a compound across the intestinal wall."""
+
+    INTESTINAL_APPARENT_PERMEABILITY: "PBPKO"
+    """intestinal apparent permeability: An apparent permeability representing the apparent permeability of a compound across the intestinal wall."""
 
     PBPKO_04001: "PBPKO"
     """plasma flow rate: A bodily fluid flow rate parameter specifically describing the flow of plasma to a compartment."""
@@ -5705,6 +6061,228 @@ class PBPKO(OntologyTerm):
     VOLUME_OF_INTESTINE_TISSUE: "PBPKO"
     """volume of intestine tissue: A volume parameter representing the total volume of the tissue of intestine compartment."""
 
+    PBPKO_04112: "PBPKO"
+    """neonate lifestage: A lifestage that extends from birth to one month of age."""
+
+    NEONATE_LIFESTAGE: "PBPKO"
+    """neonate lifestage: A lifestage that extends from birth to one month of age."""
+
+    PBPKO_04113: "PBPKO"
+    """fraction of bodyweight modelled: A physiological parameter that is the proportion of total body weight accounted for by the sum of the compartments represented in a model."""
+
+    FRACTION_OF_BODYWEIGHT_MODELLED: "PBPKO"
+    """fraction of bodyweight modelled: A physiological parameter that is the proportion of total body weight accounted for by the sum of the compartments represented in a model."""
+
+    PBPKO_04114: "PBPKO"
+    """hepatic arterial blood flow rate: A blood flow rate to compartment that is the rate at which blood reaches the liver through the hepatic artery."""
+
+    HEPATIC_ARTERIAL_BLOOD_FLOW_RATE: "PBPKO"
+    """hepatic arterial blood flow rate: A blood flow rate to compartment that is the rate at which blood reaches the liver through the hepatic artery."""
+
+    PBPKO_04115: "PBPKO"
+    """length of jejunum: A physiological parameter that is the longitudinal extent of the jejunum."""
+
+    LENGTH_OF_JEJUNUM: "PBPKO"
+    """length of jejunum: A physiological parameter that is the longitudinal extent of the jejunum."""
+
+    PBPKO_04116: "PBPKO"
+    """length of ileum: A physiological parameter that is the longitudinal extent of the ileum."""
+
+    LENGTH_OF_ILEUM: "PBPKO"
+    """length of ileum: A physiological parameter that is the longitudinal extent of the ileum."""
+
+    PBPKO_04117: "PBPKO"
+    """length of large intestine: A physiological parameter that is the longitudinal extent of the large intestine."""
+
+    LENGTH_OF_LARGE_INTESTINE: "PBPKO"
+    """length of large intestine: A physiological parameter that is the longitudinal extent of the large intestine."""
+
+    PBPKO_04118: "PBPKO"
+    """glomerular filtration rate constant: A bodily fluid flow rate parameter that is the first-order constant governing the flow of filtered fluid through the kidney compartment."""
+
+    GLOMERULAR_FILTRATION_RATE_CONSTANT: "PBPKO"
+    """glomerular filtration rate constant: A bodily fluid flow rate parameter that is the first-order constant governing the flow of filtered fluid through the kidney compartment."""
+
+    PBPKO_04119: "PBPKO"
+    """urine production rate: A physiological parameter that is the volume of urine produced per unit time."""
+
+    URINE_PRODUCTION_RATE: "PBPKO"
+    """urine production rate: A physiological parameter that is the volume of urine produced per unit time."""
+
+    PBPKO_04120: "PBPKO"
+    """allometrically scaled cardiac output rate: A blood flow rate parameter representing the cardiac output normalised to body weight raised to the power 0.75, from which the cardiac output of an individual is calculated (QC = QCC × BW^0.75)."""
+
+    ALLOMETRICALLY_SCALED_CARDIAC_OUTPUT_RATE: "PBPKO"
+    """allometrically scaled cardiac output rate: A blood flow rate parameter representing the cardiac output normalised to body weight raised to the power 0.75, from which the cardiac output of an individual is calculated (QC = QCC × BW^0.75)."""
+
+    PBPKO_04121: "PBPKO"
+    """fraction of total body volume modelled: A physiological parameter that is the proportion of total body volume accounted for by the sum of the compartments represented in a model."""
+
+    FRACTION_OF_TOTAL_BODY_VOLUME_MODELLED: "PBPKO"
+    """fraction of total body volume modelled: A physiological parameter that is the proportion of total body volume accounted for by the sum of the compartments represented in a model."""
+
+    PBPKO_04122: "PBPKO"
+    """total body volume modelled: A volume of compartment that is the sum of the volumes of all compartments represented in a model."""
+
+    TOTAL_BODY_VOLUME_MODELLED: "PBPKO"
+    """total body volume modelled: A volume of compartment that is the sum of the volumes of all compartments represented in a model."""
+
+    PBPKO_04123: "PBPKO"
+    """fraction of total body mass modelled: A physiological parameter that is the proportion of total body mass accounted for by the sum of the compartments represented in a model."""
+
+    FRACTION_OF_TOTAL_BODY_MASS_MODELLED: "PBPKO"
+    """fraction of total body mass modelled: A physiological parameter that is the proportion of total body mass accounted for by the sum of the compartments represented in a model."""
+
+    PBPKO_04124: "PBPKO"
+    """total body mass modelled: A physiological parameter that is the sum of the masses of all compartments represented in a model."""
+
+    TOTAL_BODY_MASS_MODELLED: "PBPKO"
+    """total body mass modelled: A physiological parameter that is the sum of the masses of all compartments represented in a model."""
+
+    PBPKO_04125: "PBPKO"
+    """reference age: An age representing the age at which the reference bodyweight is defined, used to scale nominal bodyweight to reference bodyweight."""
+
+    REFERENCE_AGE: "PBPKO"
+    """reference age: An age representing the age at which the reference bodyweight is defined, used to scale nominal bodyweight to reference bodyweight."""
+
+    PBPKO_04126: "PBPKO"
+    """sex: A physiological parameter that is the sex of the modelled individual, used to select sex-specific parameter values."""
+
+    SEX: "PBPKO"
+    """sex: A physiological parameter that is the sex of the modelled individual, used to select sex-specific parameter values."""
+
+    PBPKO_04127: "PBPKO"
+    """reference bodyweight: A bodyweight representing the reference body weight at which a mass-specific physiological parameter is specified, used to scale that parameter to the body weight of the modelled individual."""
+
+    REFERENCE_BODYWEIGHT: "PBPKO"
+    """reference bodyweight: A bodyweight representing the reference body weight at which a mass-specific physiological parameter is specified, used to scale that parameter to the body weight of the modelled individual."""
+
+    PBPKO_04128: "PBPKO"
+    """density of tissue: A physiological parameter that is the mass per unit volume of a tissue or organ."""
+
+    DENSITY_OF_TISSUE: "PBPKO"
+    """density of tissue: A physiological parameter that is the mass per unit volume of a tissue or organ."""
+
+    PBPKO_04129: "PBPKO"
+    """nominal bodyweight: A bodyweight representing the typical body weight assumed for a population group (e.g. by sex or age), from which individual body weights are derived."""
+
+    NOMINAL_BODYWEIGHT: "PBPKO"
+    """nominal bodyweight: A bodyweight representing the typical body weight assumed for a population group (e.g. by sex or age), from which individual body weights are derived."""
+
+    PBPKO_04130: "PBPKO"
+    """reference urinary creatinine concentration: A physiological parameter that is the baseline urinary creatinine concentration used to normalise urinary analyte concentrations."""
+
+    REFERENCE_URINARY_CREATININE_CONCENTRATION: "PBPKO"
+    """reference urinary creatinine concentration: A physiological parameter that is the baseline urinary creatinine concentration used to normalise urinary analyte concentrations."""
+
+    PBPKO_04131: "PBPKO"
+    """bodyweight multiplier: A physiological parameter representing the dimensionless ratio of the reference bodyweight to the nominal bodyweight, used to scale body weight to an individual."""
+
+    BODYWEIGHT_MULTIPLIER: "PBPKO"
+    """bodyweight multiplier: A physiological parameter representing the dimensionless ratio of the reference bodyweight to the nominal bodyweight, used to scale body weight to an individual."""
+
+    PBPKO_04132: "PBPKO"
+    """albumin ratio kidney proximal tubule lumen: A physiological parameter representing the ratio of albumin concentration in plasma to that in the kidney proximal tubule lumen."""
+
+    ALBUMIN_RATIO_KIDNEY_PROXIMAL_TUBULE_LUMEN: "PBPKO"
+    """albumin ratio kidney proximal tubule lumen: A physiological parameter representing the ratio of albumin concentration in plasma to that in the kidney proximal tubule lumen."""
+
+    PBPKO_04133: "PBPKO"
+    """albumin ratio liver extracellular: A physiological parameter representing the ratio of albumin concentration in plasma to that in the extracellular space of the liver."""
+
+    ALBUMIN_RATIO_LIVER_EXTRACELLULAR: "PBPKO"
+    """albumin ratio liver extracellular: A physiological parameter representing the ratio of albumin concentration in plasma to that in the extracellular space of the liver."""
+
+    PBPKO_04134: "PBPKO"
+    """serum albumin concentration: A physiological parameter representing the concentration of albumin in serum."""
+
+    SERUM_ALBUMIN_CONCENTRATION: "PBPKO"
+    """serum albumin concentration: A physiological parameter representing the concentration of albumin in serum."""
+
+    PBPKO_04135: "PBPKO"
+    """tubular fluid flow rate: A bodily fluid flow rate parameter representing the flow rate of tubular fluid through the proximal tubule of the kidney compartment."""
+
+    TUBULAR_FLUID_FLOW_RATE: "PBPKO"
+    """tubular fluid flow rate: A bodily fluid flow rate parameter representing the flow rate of tubular fluid through the proximal tubule of the kidney compartment."""
+
+    PBPKO_04136: "PBPKO"
+    """urine flow rate: A bodily fluid flow rate parameter representing the rate at which urine is produced and excreted from the kidney compartment."""
+
+    URINE_FLOW_RATE: "PBPKO"
+    """urine flow rate: A bodily fluid flow rate parameter representing the rate at which urine is produced and excreted from the kidney compartment."""
+
+    PBPKO_04137: "PBPKO"
+    """menstrual plasma flow rate: A bodily fluid flow rate parameter representing the rate at which plasma is lost from the body through menstruation."""
+
+    MENSTRUAL_PLASMA_FLOW_RATE: "PBPKO"
+    """menstrual plasma flow rate: A bodily fluid flow rate parameter representing the rate at which plasma is lost from the body through menstruation."""
+
+    PBPKO_04138: "PBPKO"
+    """bodyweight at birth: A bodyweight representing the body weight of an individual at birth, used as the initial value for body weight growth in lifetime models."""
+
+    BODYWEIGHT_AT_BIRTH: "PBPKO"
+    """bodyweight at birth: A bodyweight representing the body weight of an individual at birth, used as the initial value for body weight growth in lifetime models."""
+
+    PBPKO_04139: "PBPKO"
+    """volume fraction relative to compartment volume: A physiological parameter representing the dimensionless fraction of the volume of a compartment that is occupied by one of its constituent parts."""
+
+    VOLUME_FRACTION_RELATIVE_TO_COMPARTMENT_VOLUME: "PBPKO"
+    """volume fraction relative to compartment volume: A physiological parameter representing the dimensionless fraction of the volume of a compartment that is occupied by one of its constituent parts."""
+
+    PBPKO_04140: "PBPKO"
+    """volume fraction of kidney proximal tubule in kidney: A volume fraction relative to compartment volume representing the fraction of the kidney volume occupied by the kidney proximal tubule."""
+
+    VOLUME_FRACTION_OF_KIDNEY_PROXIMAL_TUBULE_IN_KIDNEY: "PBPKO"
+    """volume fraction of kidney proximal tubule in kidney: A volume fraction relative to compartment volume representing the fraction of the kidney volume occupied by the kidney proximal tubule."""
+
+    PBPKO_04141: "PBPKO"
+    """volume fraction of kidney proximal tubule tissue in kidney proximal tubule: A volume fraction relative to compartment volume representing the fraction of the kidney proximal tubule volume occupied by the kidney proximal tubule tissue."""
+
+    VOLUME_FRACTION_OF_KIDNEY_PROXIMAL_TUBULE_TISSUE_IN_KIDNEY_PROXIMAL_TUBULE: "PBPKO"
+    """volume fraction of kidney proximal tubule tissue in kidney proximal tubule: A volume fraction relative to compartment volume representing the fraction of the kidney proximal tubule volume occupied by the kidney proximal tubule tissue."""
+
+    PBPKO_04142: "PBPKO"
+    """volume fraction of kidney proximal tubule lumen in kidney proximal tubule: A volume fraction relative to compartment volume representing the fraction of the kidney proximal tubule volume occupied by the kidney proximal tubule lumen."""
+
+    VOLUME_FRACTION_OF_KIDNEY_PROXIMAL_TUBULE_LUMEN_IN_KIDNEY_PROXIMAL_TUBULE: "PBPKO"
+    """volume fraction of kidney proximal tubule lumen in kidney proximal tubule: A volume fraction relative to compartment volume representing the fraction of the kidney proximal tubule volume occupied by the kidney proximal tubule lumen."""
+
+    PBPKO_04143: "PBPKO"
+    """volume fraction of kidney rest lumen in kidney rest: A volume fraction relative to compartment volume representing the fraction of the rest of kidney volume occupied by the kidney rest lumen."""
+
+    VOLUME_FRACTION_OF_KIDNEY_REST_LUMEN_IN_KIDNEY_REST: "PBPKO"
+    """volume fraction of kidney rest lumen in kidney rest: A volume fraction relative to compartment volume representing the fraction of the rest of kidney volume occupied by the kidney rest lumen."""
+
+    PBPKO_04144: "PBPKO"
+    """volume of kidney proximal tubule: A volume parameter representing the total volume of the kidney proximal tubule compartment."""
+
+    VOLUME_OF_KIDNEY_PROXIMAL_TUBULE: "PBPKO"
+    """volume of kidney proximal tubule: A volume parameter representing the total volume of the kidney proximal tubule compartment."""
+
+    PBPKO_04145: "PBPKO"
+    """volume fraction of intracellular space: A volume fraction relative to compartment volume representing the fraction of the volume of a tissue compartment occupied by the intracellular space."""
+
+    VOLUME_FRACTION_OF_INTRACELLULAR_SPACE: "PBPKO"
+    """volume fraction of intracellular space: A volume fraction relative to compartment volume representing the fraction of the volume of a tissue compartment occupied by the intracellular space."""
+
+    PBPKO_04146: "PBPKO"
+    """volume fraction of extracellular space: A volume fraction relative to compartment volume representing the fraction of the volume of a tissue compartment occupied by the extracellular space, comprising the vascular and interstitial spaces."""
+
+    VOLUME_FRACTION_OF_EXTRACELLULAR_SPACE: "PBPKO"
+    """volume fraction of extracellular space: A volume fraction relative to compartment volume representing the fraction of the volume of a tissue compartment occupied by the extracellular space, comprising the vascular and interstitial spaces."""
+
+    PBPKO_04147: "PBPKO"
+    """hematocrit fraction: A physiological parameter representing the dimensionless fraction of the whole blood volume occupied by red blood cells."""
+
+    HEMATOCRIT_FRACTION: "PBPKO"
+    """hematocrit fraction: A physiological parameter representing the dimensionless fraction of the whole blood volume occupied by red blood cells."""
+
+    PBPKO_04148: "PBPKO"
+    """volume of urine: A volume parameter representing the volume of urine in the urine compartment."""
+
+    VOLUME_OF_URINE: "PBPKO"
+    """volume of urine: A volume parameter representing the volume of urine in the urine compartment."""
+
     PBPKO_05001: "PBPKO"
     """molar volume: A physicochemical parameter representing the volume of one mole of a molecule."""
 
@@ -6125,11 +6703,407 @@ class PBPKO(OntologyTerm):
     AMOUNT_IN_LIVER_EXTRACELLULAR: "PBPKO"
     """amount in liver extracellular: The amount of compound in the extracellular space of liver compartment."""
 
+    PBPKO_06069: "PBPKO"
+    """amount of daily uptake: An output parameter that is the total amount of the chemical taken up by the body per day."""
+
+    AMOUNT_OF_DAILY_UPTAKE: "PBPKO"
+    """amount of daily uptake: An output parameter that is the total amount of the chemical taken up by the body per day."""
+
+    PBPKO_06070: "PBPKO"
+    """concentration in colon: A concentration of compound in compartment that is the concentration measured in the colon compartment."""
+
+    CONCENTRATION_IN_COLON: "PBPKO"
+    """concentration in colon: A concentration of compound in compartment that is the concentration measured in the colon compartment."""
+
+    PBPKO_06071: "PBPKO"
+    """amount in hair: An amount of compound in compartment that is the amount measured in the hair compartment."""
+
+    AMOUNT_IN_HAIR: "PBPKO"
+    """amount in hair: An amount of compound in compartment that is the amount measured in the hair compartment."""
+
+    PBPKO_06072: "PBPKO"
+    """amount in red blood cells: An amount of compound in compartment that is the amount measured in the red blood cell compartment."""
+
+    AMOUNT_IN_RED_BLOOD_CELLS: "PBPKO"
+    """amount in red blood cells: An amount of compound in compartment that is the amount measured in the red blood cell compartment."""
+
+    PBPKO_06073: "PBPKO"
+    """amount in metallothionein: An amount of compound in compartment that is the amount measured in the metallothionein compartment."""
+
+    AMOUNT_IN_METALLOTHIONEIN: "PBPKO"
+    """amount in metallothionein: An amount of compound in compartment that is the amount measured in the metallothionein compartment."""
+
+    PBPKO_06074: "PBPKO"
+    """total amount excreted: An output parameter that is the total amount of the chemical excreted from the body by all routes."""
+
+    TOTAL_AMOUNT_EXCRETED: "PBPKO"
+    """total amount excreted: An output parameter that is the total amount of the chemical excreted from the body by all routes."""
+
+    PBPKO_06075: "PBPKO"
+    """total body burden: An output parameter that is the total amount of the chemical present in the body."""
+
+    TOTAL_BODY_BURDEN: "PBPKO"
+    """total body burden: An output parameter that is the total amount of the chemical present in the body."""
+
+    PBPKO_06076: "PBPKO"
+    """amount in cord blood: An amount of compound in compartment that is the amount measured in the cord blood compartment at the start of the simulation."""
+
+    AMOUNT_IN_CORD_BLOOD: "PBPKO"
+    """amount in cord blood: An amount of compound in compartment that is the amount measured in the cord blood compartment at the start of the simulation."""
+
+    PBPKO_06077: "PBPKO"
+    """concentration in cord blood: A concentration of compound in compartment that is the concentration measured in the cord blood compartment at the start of the simulation."""
+
+    CONCENTRATION_IN_CORD_BLOOD: "PBPKO"
+    """concentration in cord blood: A concentration of compound in compartment that is the concentration measured in the cord blood compartment at the start of the simulation."""
+
+    PBPKO_06078: "PBPKO"
+    """amount in menstrual plasma: An amount of compound in compartment representing the amount of compound in the menstrual plasma compartment."""
+
+    AMOUNT_IN_MENSTRUAL_PLASMA: "PBPKO"
+    """amount in menstrual plasma: An amount of compound in compartment representing the amount of compound in the menstrual plasma compartment."""
+
     PBPKO_07001: "PBPKO"
     """invitro pbpk."""
 
     INVITRO_PBPK: "PBPKO"
     """invitro pbpk."""
+
+    PBPKO_07002: "PBPKO"
+    """generic fish pbpk: A physiologically based pharmacokinetic model that represents a generic fish rather than a single named fish species."""
+
+    GENERIC_FISH_PBPK: "PBPKO"
+    """generic fish pbpk: A physiologically based pharmacokinetic model that represents a generic fish rather than a single named fish species."""
+
+    PBPKO_07003: "PBPKO"
+    """generic crustacean pbpk: A physiologically based pharmacokinetic model that represents a generic crustacean rather than a single named crustacean species."""
+
+    GENERIC_CRUSTACEAN_PBPK: "PBPKO"
+    """generic crustacean pbpk: A physiologically based pharmacokinetic model that represents a generic crustacean rather than a single named crustacean species."""
+
+    PBPKO_07004: "PBPKO"
+    """generic algae pbpk: A physiologically based pharmacokinetic model that represents a generic alga rather than a single named algal species."""
+
+    GENERIC_ALGAE_PBPK: "PBPKO"
+    """generic algae pbpk: A physiologically based pharmacokinetic model that represents a generic alga rather than a single named algal species."""
+
+    PBPKO_07005: "PBPKO"
+    """lemna pbpk: A physiologically based pharmacokinetic model that represents a plant of the genus Lemna."""
+
+    LEMNA_PBPK: "PBPKO"
+    """lemna pbpk: A physiologically based pharmacokinetic model that represents a plant of the genus Lemna."""
+
+    PBPKO_08001: "PBPKO"
+    """fraction of poorly perfused tissue blood flow going to venous blood: A physiological parameter that is the dimensionless fraction of blood leaving the poorly perfused tissue compartment that returns directly to mixed venous blood rather than being routed through the kidney."""
+
+    FRACTION_OF_POORLY_PERFUSED_TISSUE_BLOOD_FLOW_GOING_TO_VENOUS_BLOOD: "PBPKO"
+    """fraction of poorly perfused tissue blood flow going to venous blood: A physiological parameter that is the dimensionless fraction of blood leaving the poorly perfused tissue compartment that returns directly to mixed venous blood rather than being routed through the kidney."""
+
+    PBPKO_08002: "PBPKO"
+    """fraction of skin blood flow going to venous blood: A physiological parameter that is the dimensionless fraction of blood leaving the skin compartment that returns directly to mixed venous blood rather than being routed through the kidney."""
+
+    FRACTION_OF_SKIN_BLOOD_FLOW_GOING_TO_VENOUS_BLOOD: "PBPKO"
+    """fraction of skin blood flow going to venous blood: A physiological parameter that is the dimensionless fraction of blood leaving the skin compartment that returns directly to mixed venous blood rather than being routed through the kidney."""
+
+    PBPKO_08003: "PBPKO"
+    """reference mass specific cardiac output: A cardiac output rate that is the cardiac output per unit body weight specified at a reference body weight and reference temperature."""
+
+    REFERENCE_MASS_SPECIFIC_CARDIAC_OUTPUT: "PBPKO"
+    """reference mass specific cardiac output: A cardiac output rate that is the cardiac output per unit body weight specified at a reference body weight and reference temperature."""
+
+    PBPKO_08005: "PBPKO"
+    """reference temperature for cardiac output: A parameter that is the absolute temperature at which the reference mass-specific cardiac output is specified."""
+
+    REFERENCE_TEMPERATURE_FOR_CARDIAC_OUTPUT: "PBPKO"
+    """reference temperature for cardiac output: A parameter that is the absolute temperature at which the reference mass-specific cardiac output is specified."""
+
+    PBPKO_08006: "PBPKO"
+    """reference mass specific oxygen consumption rate: A physiological parameter that is the oxygen consumption rate per unit body weight specified at a reference body weight and reference temperature."""
+
+    REFERENCE_MASS_SPECIFIC_OXYGEN_CONSUMPTION_RATE: "PBPKO"
+    """reference mass specific oxygen consumption rate: A physiological parameter that is the oxygen consumption rate per unit body weight specified at a reference body weight and reference temperature."""
+
+    PBPKO_08008: "PBPKO"
+    """reference temperature for oxygen consumption: A parameter that is the absolute temperature at which the reference mass-specific oxygen consumption rate is specified."""
+
+    REFERENCE_TEMPERATURE_FOR_OXYGEN_CONSUMPTION: "PBPKO"
+    """reference temperature for oxygen consumption: A parameter that is the absolute temperature at which the reference mass-specific oxygen consumption rate is specified."""
+
+    PBPKO_08009: "PBPKO"
+    """oxygen extraction efficiency: A physiological parameter that is the fraction of the oxygen in inspired water that is extracted across the respiratory exchange surface."""
+
+    OXYGEN_EXTRACTION_EFFICIENCY: "PBPKO"
+    """oxygen extraction efficiency: A physiological parameter that is the fraction of the oxygen in inspired water that is extracted across the respiratory exchange surface."""
+
+    PBPKO_08010: "PBPKO"
+    """dissolved oxygen saturation fraction: A parameter that is the fraction of the oxygen saturation concentration that is present in the exposure water."""
+
+    DISSOLVED_OXYGEN_SATURATION_FRACTION: "PBPKO"
+    """dissolved oxygen saturation fraction: A parameter that is the fraction of the oxygen saturation concentration that is present in the exposure water."""
+
+    PBPKO_08011: "PBPKO"
+    """energy conductance: A physiological parameter that is the rate at which reserve is mobilised relative to structural length in the Dynamic Energy Budget model."""
+
+    ENERGY_CONDUCTANCE: "PBPKO"
+    """energy conductance: A physiological parameter that is the rate at which reserve is mobilised relative to structural length in the Dynamic Energy Budget model."""
+
+    PBPKO_08012: "PBPKO"
+    """energy investment ratio: A physiological parameter that is the dimensionless ratio describing the relative energy investment in growth compared with somatic maintenance in the Dynamic Energy Budget model."""
+
+    ENERGY_INVESTMENT_RATIO: "PBPKO"
+    """energy investment ratio: A physiological parameter that is the dimensionless ratio describing the relative energy investment in growth compared with somatic maintenance in the Dynamic Energy Budget model."""
+
+    PBPKO_08013: "PBPKO"
+    """somatic maintenance rate coefficient: A physiological parameter that is the Dynamic Energy Budget rate coefficient describing somatic maintenance costs per unit structural biomass."""
+
+    SOMATIC_MAINTENANCE_RATE_COEFFICIENT: "PBPKO"
+    """somatic maintenance rate coefficient: A physiological parameter that is the Dynamic Energy Budget rate coefficient describing somatic maintenance costs per unit structural biomass."""
+
+    PBPKO_08014: "PBPKO"
+    """energy at state of maturity at metamorphosis: A physiological parameter that is the cumulative energy invested in maturity at metamorphosis in the growth submodel."""
+
+    ENERGY_AT_STATE_OF_MATURITY_AT_METAMORPHOSIS: "PBPKO"
+    """energy at state of maturity at metamorphosis: A physiological parameter that is the cumulative energy invested in maturity at metamorphosis in the growth submodel."""
+
+    PBPKO_08015: "PBPKO"
+    """energy at state of maturity at birth: A physiological parameter that is the cumulative energy invested in maturity at birth in the growth submodel."""
+
+    ENERGY_AT_STATE_OF_MATURITY_AT_BIRTH: "PBPKO"
+    """energy at state of maturity at birth: A physiological parameter that is the cumulative energy invested in maturity at birth in the growth submodel."""
+
+    PBPKO_08016: "PBPKO"
+    """shape coefficient: A physiological parameter that is the dimensionless coefficient relating structural length to measured physical length in the Dynamic Energy Budget growth model."""
+
+    SHAPE_COEFFICIENT: "PBPKO"
+    """shape coefficient: A physiological parameter that is the dimensionless coefficient relating structural length to measured physical length in the Dynamic Energy Budget growth model."""
+
+    PBPKO_08017: "PBPKO"
+    """bodyweight length coefficient: A physiological parameter that is the coefficient a in the body weight-length relationship used to calculate body weight from length."""
+
+    BODYWEIGHT_LENGTH_COEFFICIENT: "PBPKO"
+    """bodyweight length coefficient: A physiological parameter that is the coefficient a in the body weight-length relationship used to calculate body weight from length."""
+
+    PBPKO_08018: "PBPKO"
+    """bodyweight length exponent: A physiological parameter that is the dimensionless exponent b in the body weight-length relationship used to calculate body weight from length."""
+
+    BODYWEIGHT_LENGTH_EXPONENT: "PBPKO"
+    """bodyweight length exponent: A physiological parameter that is the dimensionless exponent b in the body weight-length relationship used to calculate body weight from length."""
+
+    PBPKO_08019: "PBPKO"
+    """arrhenius temperature: A parameter that is the temperature used in the Arrhenius correction of growth, cardiac output and oxygen consumption."""
+
+    ARRHENIUS_TEMPERATURE: "PBPKO"
+    """arrhenius temperature: A parameter that is the temperature used in the Arrhenius correction of growth, cardiac output and oxygen consumption."""
+
+    PBPKO_08020: "PBPKO"
+    """reference temperature for DEB growth: A parameter that is the absolute reference temperature used for the temperature correction of the Dynamic Energy Budget growth process."""
+
+    REFERENCE_TEMPERATURE_FOR_DEB_GROWTH: "PBPKO"
+    """reference temperature for DEB growth: A parameter that is the absolute reference temperature used for the temperature correction of the Dynamic Energy Budget growth process."""
+
+    PBPKO_08021: "PBPKO"
+    """constant food level: A parameter that is the dimensionless constant describing relative food availability, where 1 represents ad libitum feeding and 0 represents starvation."""
+
+    CONSTANT_FOOD_LEVEL: "PBPKO"
+    """constant food level: A parameter that is the dimensionless constant describing relative food availability, where 1 represents ad libitum feeding and 0 represents starvation."""
+
+    PBPKO_08022: "PBPKO"
+    """relative water content of liver: A physiological parameter that is the dimensionless fraction of the wet mass of the liver compartment that is water, used in the tissue:blood partition-coefficient QSAR."""
+
+    RELATIVE_WATER_CONTENT_OF_LIVER: "PBPKO"
+    """relative water content of liver: A physiological parameter that is the dimensionless fraction of the wet mass of the liver compartment that is water, used in the tissue:blood partition-coefficient QSAR."""
+
+    PBPKO_08023: "PBPKO"
+    """relative water content of brain: A physiological parameter that is the dimensionless fraction of the wet mass of the brain compartment that is water, used in the tissue:blood partition-coefficient QSAR."""
+
+    RELATIVE_WATER_CONTENT_OF_BRAIN: "PBPKO"
+    """relative water content of brain: A physiological parameter that is the dimensionless fraction of the wet mass of the brain compartment that is water, used in the tissue:blood partition-coefficient QSAR."""
+
+    PBPKO_08024: "PBPKO"
+    """relative water content of gonads: A physiological parameter that is the dimensionless fraction of the wet mass of the gonads compartment that is water, used in the tissue:blood partition-coefficient QSAR."""
+
+    RELATIVE_WATER_CONTENT_OF_GONADS: "PBPKO"
+    """relative water content of gonads: A physiological parameter that is the dimensionless fraction of the wet mass of the gonads compartment that is water, used in the tissue:blood partition-coefficient QSAR."""
+
+    PBPKO_08025: "PBPKO"
+    """relative water content of adipose tissue: A physiological parameter that is the dimensionless fraction of the wet mass of the adipose tissue compartment that is water, used in the tissue:blood partition-coefficient QSAR."""
+
+    RELATIVE_WATER_CONTENT_OF_ADIPOSE_TISSUE: "PBPKO"
+    """relative water content of adipose tissue: A physiological parameter that is the dimensionless fraction of the wet mass of the adipose tissue compartment that is water, used in the tissue:blood partition-coefficient QSAR."""
+
+    PBPKO_08026: "PBPKO"
+    """relative water content of skin: A physiological parameter that is the dimensionless fraction of the wet mass of the skin compartment that is water, used in the tissue:blood partition-coefficient QSAR."""
+
+    RELATIVE_WATER_CONTENT_OF_SKIN: "PBPKO"
+    """relative water content of skin: A physiological parameter that is the dimensionless fraction of the wet mass of the skin compartment that is water, used in the tissue:blood partition-coefficient QSAR."""
+
+    PBPKO_08027: "PBPKO"
+    """relative water content of gastrointestinal tract: A physiological parameter that is the dimensionless fraction of the wet mass of the gastrointestinal tract compartment that is water, used in the tissue:blood partition-coefficient QSAR."""
+
+    RELATIVE_WATER_CONTENT_OF_GASTROINTESTINAL_TRACT: "PBPKO"
+    """relative water content of gastrointestinal tract: A physiological parameter that is the dimensionless fraction of the wet mass of the gastrointestinal tract compartment that is water, used in the tissue:blood partition-coefficient QSAR."""
+
+    PBPKO_08028: "PBPKO"
+    """relative water content of kidney: A physiological parameter that is the dimensionless fraction of the wet mass of the kidney compartment that is water, used in the tissue:blood partition-coefficient QSAR."""
+
+    RELATIVE_WATER_CONTENT_OF_KIDNEY: "PBPKO"
+    """relative water content of kidney: A physiological parameter that is the dimensionless fraction of the wet mass of the kidney compartment that is water, used in the tissue:blood partition-coefficient QSAR."""
+
+    PBPKO_08029: "PBPKO"
+    """relative water content of richly perfused tissue: A physiological parameter that is the dimensionless fraction of the wet mass of the richly perfused tissue compartment that is water, used in the tissue:blood partition-coefficient QSAR."""
+
+    RELATIVE_WATER_CONTENT_OF_RICHLY_PERFUSED_TISSUE: "PBPKO"
+    """relative water content of richly perfused tissue: A physiological parameter that is the dimensionless fraction of the wet mass of the richly perfused tissue compartment that is water, used in the tissue:blood partition-coefficient QSAR."""
+
+    PBPKO_08030: "PBPKO"
+    """relative water content of poorly perfused tissue: A physiological parameter that is the dimensionless fraction of the wet mass of the poorly perfused tissue compartment that is water, used in the tissue:blood partition-coefficient QSAR."""
+
+    RELATIVE_WATER_CONTENT_OF_POORLY_PERFUSED_TISSUE: "PBPKO"
+    """relative water content of poorly perfused tissue: A physiological parameter that is the dimensionless fraction of the wet mass of the poorly perfused tissue compartment that is water, used in the tissue:blood partition-coefficient QSAR."""
+
+    PBPKO_08031: "PBPKO"
+    """relative lipid content of liver: A physiological parameter that is the dimensionless fraction of the wet mass of the liver compartment that is lipid, used in the tissue:blood partition-coefficient QSAR."""
+
+    RELATIVE_LIPID_CONTENT_OF_LIVER: "PBPKO"
+    """relative lipid content of liver: A physiological parameter that is the dimensionless fraction of the wet mass of the liver compartment that is lipid, used in the tissue:blood partition-coefficient QSAR."""
+
+    PBPKO_08032: "PBPKO"
+    """relative lipid content of brain: A physiological parameter that is the dimensionless fraction of the wet mass of the brain compartment that is lipid, used in the tissue:blood partition-coefficient QSAR."""
+
+    RELATIVE_LIPID_CONTENT_OF_BRAIN: "PBPKO"
+    """relative lipid content of brain: A physiological parameter that is the dimensionless fraction of the wet mass of the brain compartment that is lipid, used in the tissue:blood partition-coefficient QSAR."""
+
+    PBPKO_08033: "PBPKO"
+    """relative lipid content of gonads: A physiological parameter that is the dimensionless fraction of the wet mass of the gonads compartment that is lipid, used in the tissue:blood partition-coefficient QSAR."""
+
+    RELATIVE_LIPID_CONTENT_OF_GONADS: "PBPKO"
+    """relative lipid content of gonads: A physiological parameter that is the dimensionless fraction of the wet mass of the gonads compartment that is lipid, used in the tissue:blood partition-coefficient QSAR."""
+
+    PBPKO_08034: "PBPKO"
+    """relative lipid content of adipose tissue: A physiological parameter that is the dimensionless fraction of the wet mass of the adipose tissue compartment that is lipid, used in the tissue:blood partition-coefficient QSAR."""
+
+    RELATIVE_LIPID_CONTENT_OF_ADIPOSE_TISSUE: "PBPKO"
+    """relative lipid content of adipose tissue: A physiological parameter that is the dimensionless fraction of the wet mass of the adipose tissue compartment that is lipid, used in the tissue:blood partition-coefficient QSAR."""
+
+    PBPKO_08035: "PBPKO"
+    """relative lipid content of skin: A physiological parameter that is the dimensionless fraction of the wet mass of the skin compartment that is lipid, used in the tissue:blood partition-coefficient QSAR."""
+
+    RELATIVE_LIPID_CONTENT_OF_SKIN: "PBPKO"
+    """relative lipid content of skin: A physiological parameter that is the dimensionless fraction of the wet mass of the skin compartment that is lipid, used in the tissue:blood partition-coefficient QSAR."""
+
+    PBPKO_08036: "PBPKO"
+    """relative lipid content of gastrointestinal tract: A physiological parameter that is the dimensionless fraction of the wet mass of the gastrointestinal tract compartment that is lipid, used in the tissue:blood partition-coefficient QSAR."""
+
+    RELATIVE_LIPID_CONTENT_OF_GASTROINTESTINAL_TRACT: "PBPKO"
+    """relative lipid content of gastrointestinal tract: A physiological parameter that is the dimensionless fraction of the wet mass of the gastrointestinal tract compartment that is lipid, used in the tissue:blood partition-coefficient QSAR."""
+
+    PBPKO_08037: "PBPKO"
+    """relative lipid content of kidney: A physiological parameter that is the dimensionless fraction of the wet mass of the kidney compartment that is lipid, used in the tissue:blood partition-coefficient QSAR."""
+
+    RELATIVE_LIPID_CONTENT_OF_KIDNEY: "PBPKO"
+    """relative lipid content of kidney: A physiological parameter that is the dimensionless fraction of the wet mass of the kidney compartment that is lipid, used in the tissue:blood partition-coefficient QSAR."""
+
+    PBPKO_08038: "PBPKO"
+    """relative lipid content of richly perfused tissue: A physiological parameter that is the dimensionless fraction of the wet mass of the richly perfused tissue compartment that is lipid, used in the tissue:blood partition-coefficient QSAR."""
+
+    RELATIVE_LIPID_CONTENT_OF_RICHLY_PERFUSED_TISSUE: "PBPKO"
+    """relative lipid content of richly perfused tissue: A physiological parameter that is the dimensionless fraction of the wet mass of the richly perfused tissue compartment that is lipid, used in the tissue:blood partition-coefficient QSAR."""
+
+    PBPKO_08039: "PBPKO"
+    """relative lipid content of poorly perfused tissue: A physiological parameter that is the dimensionless fraction of the wet mass of the poorly perfused tissue compartment that is lipid, used in the tissue:blood partition-coefficient QSAR."""
+
+    RELATIVE_LIPID_CONTENT_OF_POORLY_PERFUSED_TISSUE: "PBPKO"
+    """relative lipid content of poorly perfused tissue: A physiological parameter that is the dimensionless fraction of the wet mass of the poorly perfused tissue compartment that is lipid, used in the tissue:blood partition-coefficient QSAR."""
+
+    PBPKO_08040: "PBPKO"
+    """mass specific cardiac output: A cardiac output rate that is the cardiac output per unit body weight after adjustment for water temperature and body weight."""
+
+    MASS_SPECIFIC_CARDIAC_OUTPUT: "PBPKO"
+    """mass specific cardiac output: A cardiac output rate that is the cardiac output per unit body weight after adjustment for water temperature and body weight."""
+
+    PBPKO_08041: "PBPKO"
+    """mass specific oxygen consumption rate: A physiological parameter that is the oxygen consumption rate per unit body weight after adjustment for water temperature and body weight."""
+
+    MASS_SPECIFIC_OXYGEN_CONSUMPTION_RATE: "PBPKO"
+    """mass specific oxygen consumption rate: A physiological parameter that is the oxygen consumption rate per unit body weight after adjustment for water temperature and body weight."""
+
+    PBPKO_08042: "PBPKO"
+    """oxygen consumption rate: A physiological parameter that is the total mass of oxygen consumed by the organism per unit time."""
+
+    OXYGEN_CONSUMPTION_RATE: "PBPKO"
+    """oxygen consumption rate: A physiological parameter that is the total mass of oxygen consumed by the organism per unit time."""
+
+    PBPKO_08043: "PBPKO"
+    """afferent dissolved oxygen concentration: A parameter that is the dissolved oxygen concentration in the water entering the respiratory exchange surface."""
+
+    AFFERENT_DISSOLVED_OXYGEN_CONCENTRATION: "PBPKO"
+    """afferent dissolved oxygen concentration: A parameter that is the dissolved oxygen concentration in the water entering the respiratory exchange surface."""
+
+    PBPKO_08044: "PBPKO"
+    """effective respiratory volume: A physiological parameter that is the effective volume of water passing the perfused respiratory exchange surface per unit time."""
+
+    EFFECTIVE_RESPIRATORY_VOLUME: "PBPKO"
+    """effective respiratory volume: A physiological parameter that is the effective volume of water passing the perfused respiratory exchange surface per unit time."""
+
+    PBPKO_08045: "PBPKO"
+    """blood water exchange coefficient: A biochemical parameter that is the effective clearance governing exchange of the chemical between water and blood across the gills."""
+
+    BLOOD_WATER_EXCHANGE_COEFFICIENT: "PBPKO"
+    """blood water exchange coefficient: A biochemical parameter that is the effective clearance governing exchange of the chemical between water and blood across the gills."""
+
+    PBPKO_10001: "PBPKO"
+    """involves process."""
+
+    INVOLVES_PROCESS: "PBPKO"
+    """involves process."""
+
+    PBPKO_10002: "PBPKO"
+    """has compartment."""
+
+    HAS_COMPARTMENT: "PBPKO"
+    """has compartment."""
+
+    PBPKO_10004: "PBPKO"
+    """has transporter."""
+
+    HAS_TRANSPORTER: "PBPKO"
+    """has transporter."""
+
+    PBPKO_10006: "PBPKO"
+    """has biochemical parameter."""
+
+    HAS_BIOCHEMICAL_PARAMETER: "PBPKO"
+    """has biochemical parameter."""
+
+    PBPKO_10007: "PBPKO"
+    """has physicochemical parameter."""
+
+    HAS_PHYSICOCHEMICAL_PARAMETER: "PBPKO"
+    """has physicochemical parameter."""
+
+    PBPKO_10008: "PBPKO"
+    """has physiological parameter."""
+
+    HAS_PHYSIOLOGICAL_PARAMETER: "PBPKO"
+    """has physiological parameter."""
+
+    PBPKO_10009: "PBPKO"
+    """has route of exposure."""
+
+    HAS_ROUTE_OF_EXPOSURE: "PBPKO"
+    """has route of exposure."""
+
+    PBPKO_10010: "PBPKO"
+    """has parameter."""
+
+    HAS_PARAMETER: "PBPKO"
+    """has parameter."""
+
+    PBPKO_10011: "PBPKO"
+    """has output parameter."""
+
+    HAS_OUTPUT_PARAMETER: "PBPKO"
+    """has output parameter."""
 
     PR_000000001: "PBPKO"
     """protein: An amino acid chain that is produced de novo by ribosome-mediated translation of a genetically-encoded mRNA, and any derivatives thereof."""
@@ -10417,7 +11391,7 @@ _terms: list[TermData] = [
         "PBPKO_00334",
         ("PBPKO_00334", "INFANT_LIFESTAGE"),
         "infant lifestage",
-        "A lifestage parameter representing a very young child, typically under one year of age.",
+        "A lifestage parameter representing a very young child, typically from one month to under one year of age.",
         (),
         False,
     ),
@@ -10817,7 +11791,7 @@ _terms: list[TermData] = [
         "PBPKO_00388",
         ("PBPKO_00388", "GESTATIONAL_WEEK"),
         "gestational week",
-        "A physiological parameter representing the specific week of gestation.",
+        "A physiological parameter representing the completed week of gestation, used as an index for gestation-dependent parameters.",
         (),
         False,
     ),
@@ -12729,11 +13703,42 @@ _terms: list[TermData] = [
     ("PBPKO_01502", ("PBPKO_01502", "MRP2"), "mrp2", None, (), False),
     ("PBPKO_01503", ("PBPKO_01503", "MRP4"), "mrp4", None, (), False),
     ("PBPKO_01504", ("PBPKO_01504", "BCRP"), "bcrp", None, (), False),
-    ("PBPKO_01505", ("PBPKO_01505", "NCTP"), "nctp", None, (), False),
+    (
+        "PBPKO_01505",
+        ("PBPKO_01505", "NTCP"),
+        "ntcp",
+        "A transporter representing the sodium-taurocholate cotransporting polypeptide, an uptake transporter of bile acids on the basolateral membrane of hepatocytes.",
+        (),
+        False,
+    ),
     ("PBPKO_01506", ("PBPKO_01506", "OCT1"), "oct1", None, (), False),
     ("PBPKO_01507", ("PBPKO_01507", "OAT1"), "oat1", None, (), False),
     ("PBPKO_01508", ("PBPKO_01508", "OAT3"), "oat3", None, (), False),
     ("PBPKO_01509", ("PBPKO_01509", "OAT4"), "oat4", None, (), False),
+    (
+        "PBPKO_01510",
+        ("PBPKO_01510", "OATP1B1"),
+        "oatp1b1",
+        "An oatp representing organic anion transporting polypeptide 1B1, an uptake transporter on the basolateral membrane of hepatocytes.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_01511",
+        ("PBPKO_01511", "OATP2B1"),
+        "oatp2b1",
+        "An oatp representing organic anion transporting polypeptide 2B1, an uptake transporter expressed in the liver, intestine and other tissues.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_01512",
+        ("PBPKO_01512", "BSEP"),
+        "bsep",
+        "A transporter representing the bile salt export pump, an efflux transporter on the canalicular membrane of hepatocytes.",
+        (),
+        False,
+    ),
     (
         "PBPKO_02001",
         ("PBPKO_02001", "BILE_COMPARTMENT"),
@@ -12786,7 +13791,7 @@ _terms: list[TermData] = [
         "PBPKO_02007",
         ("PBPKO_02007", "MENSTRUAL_PLASMA_COMPARTMENT"),
         "menstrual plasma compartment",
-        "A compartment representing menstrual plasma",
+        "A plasma compartment representing the plasma lost through menstruation.",
         (),
         False,
     ),
@@ -12794,7 +13799,7 @@ _terms: list[TermData] = [
         "PBPKO_02008",
         ("PBPKO_02008", "KIDNEY_REST_LUMEN_COMPARTMENT"),
         "kidney rest lumen compartment",
-        "A compartment representing rest of the lumen of kidney.",
+        "A kidney compartment representing the kidney lumen other than the proximal tubule lumen.",
         (),
         False,
     ),
@@ -12802,7 +13807,7 @@ _terms: list[TermData] = [
         "PBPKO_02009",
         ("PBPKO_02009", "KIDNEY_PROXIMAL_TUBULE_TISSUE_COMPARTMENT"),
         "kidney proximal tubule tissue compartment",
-        "A compartment representing rest of the tissue of kidney.",
+        "A kidney compartment representing the tissue of the kidney proximal tubule.",
         (),
         False,
     ),
@@ -12810,15 +13815,15 @@ _terms: list[TermData] = [
         "PBPKO_02010",
         ("PBPKO_02010", "LIVER_EXTRACELLULAR_COMPARTMENT"),
         "liver extracellular compartment",
-        "A compartment representing vascular and interstitial space of the liver.",
+        "A liver compartment representing the extracellular (vascular and interstitial) space of the liver.",
         (),
         False,
     ),
     (
         "PBPKO_02011",
-        ("PBPKO_02011", "LIVER_INTRACELLULAR_SPACE_COMPARTMENT"),
-        "liver intracellular space compartment",
-        "A compartment representing intracellular space of the liver.",
+        ("PBPKO_02011", "LIVER_INTRACELLULAR_COMPARTMENT"),
+        "liver intracellular compartment",
+        "A liver compartment representing the intracellular space of the liver.",
         (),
         False,
     ),
@@ -12835,6 +13840,38 @@ _terms: list[TermData] = [
         ("PBPKO_02013", "GONAD_COMPARTMENT"),
         "gonad compartment",
         "A compartment representing gonads.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_02014",
+        ("PBPKO_02014", "METALLOTHIONEIN_COMPARTMENT"),
+        "metallothionein compartment",
+        "A compartment that represents the pool of a chemical bound to metallothionein.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_02015",
+        ("PBPKO_02015", "KIDNEY_PROXIMAL_TUBULE_LUMEN_COMPARTMENT"),
+        "kidney proximal tubule lumen compartment",
+        "A kidney compartment representing the lumen of the kidney proximal tubule.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_02016",
+        ("PBPKO_02016", "KIDNEY_REST_TISSUE_COMPARTMENT"),
+        "kidney rest tissue compartment",
+        "A kidney compartment representing the kidney tissue other than the proximal tubule tissue.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_02017",
+        ("PBPKO_02017", "MENSTRUAL_BLOOD_COMPARTMENT"),
+        "menstrual blood compartment",
+        "A blood compartment representing the blood lost through menstruation.",
         (),
         False,
     ),
@@ -13417,6 +14454,452 @@ _terms: list[TermData] = [
         ("PBPKO_03076", "FRACTION_UNBOUND_KIDNEY_PROXIMAL_TUBULE"),
         "fraction unbound kidney proximal tubule",
         "An unbound fraction parameter specifically for the kidney proximal tubule.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_03079",
+        ("PBPKO_03079", "KINETIC_EMPTYING_RATE_TO_THE_COLON"),
+        "kinetic emptying rate to the colon",
+        "A biochemical parameter that is the first-order rate constant governing release of the chemical into the colon.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_03080",
+        ("PBPKO_03080", "TRANSFER_RATE_TO_HAIR"),
+        "transfer rate to hair",
+        "A biochemical parameter that is the first-order rate constant governing transfer of the chemical from blood into the hair compartment.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_03081",
+        ("PBPKO_03081", "WHOLE_BODY_ELIMINATION_RATE"),
+        "whole body elimination rate",
+        "A biochemical parameter that is the rate constant representing total elimination of the chemical from the body, computed as the sum of all elimination transfers.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_03082",
+        ("PBPKO_03082", "WHOLE_BODY_ELIMINATION_RATE_EXCLUDING_HAIR"),
+        "whole body elimination rate excluding hair",
+        "A biochemical parameter that is the rate constant representing total elimination of the chemical from the body, computed as the sum of all elimination transfers other than transfer to hair.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_03083",
+        ("PBPKO_03083", "WHOLE_BODY_BURDEN_BLOOD_CONSTANT_RATIO"),
+        "whole body burden blood constant ratio",
+        "A biochemical parameter that is the constant ratio of whole-body chemical burden to the concentration of the chemical in blood.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_03084",
+        ("PBPKO_03084", "FRACTION_OF_GI_TRACT_CADMIUM_RETAINED_IN_EPITHELIUM"),
+        "fraction of GI tract cadmium retained in epithelium",
+        "A biochemical parameter that is the proportion of cadmium entering the gastrointestinal tract that is retained in the gastrointestinal epithelium.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_03085",
+        ("PBPKO_03085", "FRACTION_OF_UPTAKE_POOL_TRANSFERRED_TO_BLOOD_POOL_B4"),
+        "fraction of uptake pool transferred to blood pool B4",
+        "A biochemical parameter that is the proportion of the chemical in the uptake pool that is transferred to blood pool B4.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_03086",
+        ("PBPKO_03086", "RATE_OF_TRANSFER_OF_CD_IN_B1_TO_BLOOD_B2"),
+        "rate of transfer of Cd in B1 to blood B2",
+        "A biochemical parameter that is the rate constant governing transfer of cadmium from blood pool B1 to blood pool B2.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_03087",
+        ("PBPKO_03087", "TRANSFER_RATE_FROM_BLOOD_POOL_B2_TO_BLOOD_POOL_B3"),
+        "transfer rate from blood pool B2 to blood pool B3",
+        "A biochemical parameter that is the rate constant governing transfer of the chemical from blood pool B2 to blood pool B3.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_03088",
+        ("PBPKO_03088", "TRANSFER_RATE_OF_CADMIUM_IN_THE_GI_TRACT_TO_UPTAKE_POOL"),
+        "transfer rate of cadmium in the GI tract to uptake pool",
+        "A biochemical parameter that is the rate constant governing transfer of cadmium from the gastrointestinal tract to the uptake pool.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_03089",
+        ("PBPKO_03089", "TRANSFER_RATE_FROM_BLOOD_TO_OTHER_TISSUES"),
+        "transfer rate from blood to other tissues",
+        "A biochemical parameter that is the first-order rate constant governing transfer of the chemical from blood to other tissues.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_03090",
+        ("PBPKO_03090", "TRANSFER_RATE_FROM_OTHER_TISSUES_TO_BLOOD"),
+        "transfer rate from other tissues to blood",
+        "A biochemical parameter that is the first-order rate constant governing transfer of the chemical from other tissues to blood.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_03091",
+        ("PBPKO_03091", "TRANSFER_RATE_FROM_BLOOD_TO_KIDNEY"),
+        "transfer rate from blood to kidney",
+        "A biochemical parameter that is the first-order rate constant governing transfer of the chemical from blood to the kidney.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_03092",
+        ("PBPKO_03092", "RED_BLOOD_CELL_PLASMA_DIFFUSION_RATE_CONSTANT"),
+        "red blood cell plasma diffusion rate constant",
+        "A biochemical parameter that is the rate constant governing diffusive exchange of the chemical between red blood cells and plasma.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_03093",
+        (
+            "PBPKO_03093",
+            "TRANSFER_RATE_CONSTANT_FROM_LUNG_TO_TOTAL_SYSTEMIC_CIRCULATION",
+        ),
+        "transfer rate constant from lung to total systemic circulation",
+        "A biochemical parameter that is the first-order rate constant governing transfer of the chemical from the lung to the total systemic circulation.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_03094",
+        ("PBPKO_03094", "TRANSFER_RATE_CONSTANT_FROM_LUNG_TO_GI"),
+        "transfer rate constant from lung to GI",
+        "A biochemical parameter that is the first-order rate constant governing transfer of the chemical from the lung to the gastrointestinal tract.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_03095",
+        (
+            "PBPKO_03095",
+            "ABSORBED_FRACTION_IN_GUT_LUMEN_TRANSFERED_TO_INTESTINE_TISSUE",
+        ),
+        "absorbed fraction in gut lumen transfered to intestine tissue",
+        "A biochemical parameter that is the proportion of the chemical absorbed in the gut lumen that is transferred to intestine tissue.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_03096",
+        (
+            "PBPKO_03096",
+            "TRANSFER_RATE_CONSTANT_FROM_INTESTINE_TO_TOTAL_SYSTEMIC_UPTAKE",
+        ),
+        "transfer rate constant from intestine to total systemic uptake",
+        "A biochemical parameter that is the first-order rate constant governing transfer of the chemical from the intestine to total systemic uptake.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_03097",
+        (
+            "PBPKO_03097",
+            "FRACTION_OF_TOTAL_SYSTEMIC_CHEMICAL_UPTAKE_TO_THE_METALLOTHIONEIN",
+        ),
+        "fraction of total systemic chemical uptake to the metallothionein",
+        "A biochemical parameter that is the proportion of total systemic chemical uptake that becomes bound to metallothionein.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_03098",
+        ("PBPKO_03098", "MAXIMUM_CHEMICAL_FLUX_INTO_THE_METALLOTHIONEIN"),
+        "maximum chemical flux into the metallothionein",
+        "A biochemical parameter that is the maximum rate of chemical flux into the metallothionein pool.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_03099",
+        ("PBPKO_03099", "TURNOVER_RATE_CONSTANT_FOR_MT_BOUND_CHEMICAL"),
+        "turnover rate constant for MT bound chemical",
+        "A biochemical parameter that is the first-order rate constant governing turnover of metallothionein-bound chemical.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_03100",
+        ("PBPKO_03100", "FIRST_ORDER_KINETIC_CONSTANT_RATE"),
+        "first order kinetic constant rate",
+        "A biochemical parameter that is the first-order rate constant governing a kinetic process in the model.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_03101",
+        ("PBPKO_03101", "FIRST_ORDER_TURNOVER_KINETIC_CONSTANT_RATE"),
+        "first order turnover kinetic constant rate",
+        "A biochemical parameter that is the first-order rate constant governing a turnover process in the model.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_03102",
+        ("PBPKO_03102", "FIRST_ORDER_TRANSFER_KINETIC_CONSTANT_RATE"),
+        "first order transfer kinetic constant rate",
+        "A biochemical parameter that is the first-order rate constant governing a transfer process between two compartments of the model.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_03103",
+        (
+            "PBPKO_03103",
+            "FIRST_ORDER_KINETIC_CONSTANT_RATE_FROM_PLASMA_TO_REST_OF_BODY",
+        ),
+        "first order kinetic constant rate from plasma to rest of body",
+        "A biochemical parameter that is the first-order rate constant governing transfer of the chemical from plasma to the rest of the body.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_03104",
+        (
+            "PBPKO_03104",
+            "FIRST_ORDER_KINETIC_CONSTANT_RATE_FROM_REST_OF_BODY_TO_PLASMA",
+        ),
+        "first order kinetic constant rate from rest of body to plasma",
+        "A biochemical parameter that is the first-order rate constant governing transfer of the chemical from the rest of the body to plasma.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_03105",
+        ("PBPKO_03105", "FIRST_ORDER_KINETIC_CONSTANT_RATE_FROM_PLASMA_TO_FECES"),
+        "first order kinetic constant rate from plasma to feces",
+        "A biochemical parameter that is the first-order rate constant governing transfer of the chemical from plasma to feces.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_03106",
+        ("PBPKO_03106", "FIRST_ORDER_KINETIC_CONSTANT_RATE_FROM_PLASMA_TO_LIVER"),
+        "first order kinetic constant rate from plasma to liver",
+        "A biochemical parameter that is the first-order rate constant governing transfer of the chemical from plasma to the liver.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_03107",
+        (
+            "PBPKO_03107",
+            "FIRST_ORDER_KINETIC_CONSTANT_RATE_FROM_PLASMA_TO_RED_BLOOD_CELLS",
+        ),
+        "first order kinetic constant rate from plasma to red blood cells",
+        "A biochemical parameter that is the first-order rate constant governing transfer of the chemical from plasma to red blood cells.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_03108",
+        ("PBPKO_03108", "FIRST_ORDER_KINETIC_CONSTANT_RATE_FROM_LIVER_TO_PLASMA"),
+        "first order kinetic constant rate from liver to plasma",
+        "A biochemical parameter that is the first-order rate constant governing transfer of the chemical from the liver to plasma.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_03109",
+        (
+            "PBPKO_03109",
+            "FIRST_ORDER_KINETIC_CONSTANT_RATE_FROM_LIVER_TO_METALLOTHIONEIN_POOL",
+        ),
+        "first order kinetic constant rate from liver to metallothionein pool",
+        "A biochemical parameter that is the first-order rate constant governing transfer of the chemical from the liver to the metallothionein pool.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_03110",
+        ("PBPKO_03110", "FIRST_ORDER_KINETIC_CONSTANT_RATE_FROM_LIVER_TO_FECES"),
+        "first order kinetic constant rate from liver to feces",
+        "A biochemical parameter that is the first-order rate constant governing transfer of the chemical from the liver to feces.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_03111",
+        (
+            "PBPKO_03111",
+            "FIRST_ORDER_KINETIC_CONSTANT_RATE_FROM_PLASMA_TO_METALLOTHIONEIN_POOL",
+        ),
+        "first order kinetic constant rate from plasma to metallothionein pool",
+        "A biochemical parameter that is the first-order rate constant governing transfer of the chemical from plasma to the metallothionein pool.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_03112",
+        (
+            "PBPKO_03112",
+            "FIRST_ORDER_KINETIC_CONSTANT_RATE_FROM_RED_BLOOD_CELLS_TO_METALLOTHIONEIN_POOL",
+        ),
+        "first order kinetic constant rate from red blood cells to metallothionein pool",
+        "A biochemical parameter that is the first-order rate constant governing transfer of the chemical from red blood cells to the metallothionein pool.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_03113",
+        ("PBPKO_03113", "FIRST_ORDER_KINETIC_CONSTANT_RATE_FROM_KIDNEY_TO_PLASMA"),
+        "first order kinetic constant rate from kidney to plasma",
+        "A biochemical parameter that is the first-order rate constant governing transfer of the chemical from the kidney to plasma.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_03114",
+        ("PBPKO_03114", "DIFFUSIVE_MEDIUM_CELL_EXCHANGE_FLUX"),
+        "diffusive medium cell exchange flux",
+        "A biochemical parameter that is the diffusive flux of the chemical between the culture medium and the cells.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_03115",
+        ("PBPKO_03115", "DIFFUSIVE_MEDIUM_POLYSTYRENE_EXCHANGE_FLUX"),
+        "diffusive medium polystyrene exchange flux",
+        "A biochemical parameter that is the diffusive flux of the chemical between the culture medium and the polystyrene of the culture vessel.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_03116",
+        ("PBPKO_03116", "DIFFUSIVE_MEDIUM_AIR_EXCHANGE_FLUX"),
+        "diffusive medium air exchange flux",
+        "A biochemical parameter that is the diffusive flux of the chemical between the culture medium and the overlying air.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_03117",
+        ("PBPKO_03117", "DIFFUSION_DISTANCE_IN_THE_POLYSTYRENE"),
+        "diffusion distance in the polystyrene",
+        "A physicochemical parameter that is the distance over which the chemical diffuses within the polystyrene of the culture vessel.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_03118",
+        ("PBPKO_03118", "TEMPERATURE_DEGC"),
+        "temperature degC",
+        "A parameter that is the temperature of the in vitro system, expressed in degrees Celsius.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_03119",
+        ("PBPKO_03119", "TRANSFER_RATE"),
+        "transfer rate",
+        "A biochemical parameter representing the amount of compound transferred from one compartment to another per unit time.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_03120",
+        ("PBPKO_03120", "TRANSPORTER_CLEARANCE_RATE"),
+        "transporter clearance rate",
+        "A clearance rate representing the volume of biological fluid cleared of a compound per unit time by transporter-mediated transport across cell membranes.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_03121",
+        ("PBPKO_03121", "HEPATIC_TRANSPORTER_CLEARANCE_RATE"),
+        "hepatic transporter clearance rate",
+        "A transporter clearance rate representing the total transporter-mediated clearance of a compound in the liver.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_03122",
+        ("PBPKO_03122", "HEPATIC_OATP1B1_TRANSPORTER_CLEARANCE_RATE"),
+        "hepatic oatp1b1 transporter clearance rate",
+        "A transporter clearance rate representing the clearance of a compound in the liver mediated by OATP1B1.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_03123",
+        ("PBPKO_03123", "HEPATIC_OATP2B1_TRANSPORTER_CLEARANCE_RATE"),
+        "hepatic oatp2b1 transporter clearance rate",
+        "A transporter clearance rate representing the clearance of a compound in the liver mediated by OATP2B1.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_03124",
+        ("PBPKO_03124", "HEPATIC_NTCP_TRANSPORTER_CLEARANCE_RATE"),
+        "hepatic ntcp transporter clearance rate",
+        "A transporter clearance rate representing the clearance of a compound in the liver mediated by NTCP.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_03125",
+        ("PBPKO_03125", "HEPATIC_BSEP_TRANSPORTER_CLEARANCE_RATE"),
+        "hepatic bsep transporter clearance rate",
+        "A transporter clearance rate representing the excretion of a compound from the liver into bile mediated by BSEP.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_03126",
+        ("PBPKO_03126", "RENAL_TRANSPORTER_CLEARANCE_RATE"),
+        "renal transporter clearance rate",
+        "A transporter clearance rate representing the total transporter-mediated clearance of a compound in the kidney.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_03127",
+        ("PBPKO_03127", "RENAL_OAT1_TRANSPORTER_CLEARANCE_RATE"),
+        "renal oat1 transporter clearance rate",
+        "A transporter clearance rate representing the clearance of a compound in the kidney mediated by OAT1.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_03128",
+        ("PBPKO_03128", "RENAL_OAT3_TRANSPORTER_CLEARANCE_RATE"),
+        "renal oat3 transporter clearance rate",
+        "A transporter clearance rate representing the clearance of a compound in the kidney mediated by OAT3.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_03129",
+        ("PBPKO_03129", "RENAL_OAT4_TRANSPORTER_CLEARANCE_RATE"),
+        "renal oat4 transporter clearance rate",
+        "A transporter clearance rate representing the clearance of a compound in the kidney mediated by OAT4.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_03130",
+        ("PBPKO_03130", "INTESTINAL_APPARENT_PERMEABILITY"),
+        "intestinal apparent permeability",
+        "An apparent permeability representing the apparent permeability of a compound across the intestinal wall.",
         (),
         False,
     ),
@@ -14302,6 +15785,308 @@ _terms: list[TermData] = [
         False,
     ),
     (
+        "PBPKO_04112",
+        ("PBPKO_04112", "NEONATE_LIFESTAGE"),
+        "neonate lifestage",
+        "A lifestage that extends from birth to one month of age.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_04113",
+        ("PBPKO_04113", "FRACTION_OF_BODYWEIGHT_MODELLED"),
+        "fraction of bodyweight modelled",
+        "A physiological parameter that is the proportion of total body weight accounted for by the sum of the compartments represented in a model.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_04114",
+        ("PBPKO_04114", "HEPATIC_ARTERIAL_BLOOD_FLOW_RATE"),
+        "hepatic arterial blood flow rate",
+        "A blood flow rate to compartment that is the rate at which blood reaches the liver through the hepatic artery.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_04115",
+        ("PBPKO_04115", "LENGTH_OF_JEJUNUM"),
+        "length of jejunum",
+        "A physiological parameter that is the longitudinal extent of the jejunum.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_04116",
+        ("PBPKO_04116", "LENGTH_OF_ILEUM"),
+        "length of ileum",
+        "A physiological parameter that is the longitudinal extent of the ileum.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_04117",
+        ("PBPKO_04117", "LENGTH_OF_LARGE_INTESTINE"),
+        "length of large intestine",
+        "A physiological parameter that is the longitudinal extent of the large intestine.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_04118",
+        ("PBPKO_04118", "GLOMERULAR_FILTRATION_RATE_CONSTANT"),
+        "glomerular filtration rate constant",
+        "A bodily fluid flow rate parameter that is the first-order constant governing the flow of filtered fluid through the kidney compartment.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_04119",
+        ("PBPKO_04119", "URINE_PRODUCTION_RATE"),
+        "urine production rate",
+        "A physiological parameter that is the volume of urine produced per unit time.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_04120",
+        ("PBPKO_04120", "ALLOMETRICALLY_SCALED_CARDIAC_OUTPUT_RATE"),
+        "allometrically scaled cardiac output rate",
+        "A blood flow rate parameter representing the cardiac output normalised to body weight raised to the power 0.75, from which the cardiac output of an individual is calculated (QC = QCC × BW^0.75).",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_04121",
+        ("PBPKO_04121", "FRACTION_OF_TOTAL_BODY_VOLUME_MODELLED"),
+        "fraction of total body volume modelled",
+        "A physiological parameter that is the proportion of total body volume accounted for by the sum of the compartments represented in a model.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_04122",
+        ("PBPKO_04122", "TOTAL_BODY_VOLUME_MODELLED"),
+        "total body volume modelled",
+        "A volume of compartment that is the sum of the volumes of all compartments represented in a model.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_04123",
+        ("PBPKO_04123", "FRACTION_OF_TOTAL_BODY_MASS_MODELLED"),
+        "fraction of total body mass modelled",
+        "A physiological parameter that is the proportion of total body mass accounted for by the sum of the compartments represented in a model.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_04124",
+        ("PBPKO_04124", "TOTAL_BODY_MASS_MODELLED"),
+        "total body mass modelled",
+        "A physiological parameter that is the sum of the masses of all compartments represented in a model.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_04125",
+        ("PBPKO_04125", "REFERENCE_AGE"),
+        "reference age",
+        "An age representing the age at which the reference bodyweight is defined, used to scale nominal bodyweight to reference bodyweight.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_04126",
+        ("PBPKO_04126", "SEX"),
+        "sex",
+        "A physiological parameter that is the sex of the modelled individual, used to select sex-specific parameter values.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_04127",
+        ("PBPKO_04127", "REFERENCE_BODYWEIGHT"),
+        "reference bodyweight",
+        "A bodyweight representing the reference body weight at which a mass-specific physiological parameter is specified, used to scale that parameter to the body weight of the modelled individual.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_04128",
+        ("PBPKO_04128", "DENSITY_OF_TISSUE"),
+        "density of tissue",
+        "A physiological parameter that is the mass per unit volume of a tissue or organ.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_04129",
+        ("PBPKO_04129", "NOMINAL_BODYWEIGHT"),
+        "nominal bodyweight",
+        "A bodyweight representing the typical body weight assumed for a population group (e.g. by sex or age), from which individual body weights are derived.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_04130",
+        ("PBPKO_04130", "REFERENCE_URINARY_CREATININE_CONCENTRATION"),
+        "reference urinary creatinine concentration",
+        "A physiological parameter that is the baseline urinary creatinine concentration used to normalise urinary analyte concentrations.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_04131",
+        ("PBPKO_04131", "BODYWEIGHT_MULTIPLIER"),
+        "bodyweight multiplier",
+        "A physiological parameter representing the dimensionless ratio of the reference bodyweight to the nominal bodyweight, used to scale body weight to an individual.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_04132",
+        ("PBPKO_04132", "ALBUMIN_RATIO_KIDNEY_PROXIMAL_TUBULE_LUMEN"),
+        "albumin ratio kidney proximal tubule lumen",
+        "A physiological parameter representing the ratio of albumin concentration in plasma to that in the kidney proximal tubule lumen.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_04133",
+        ("PBPKO_04133", "ALBUMIN_RATIO_LIVER_EXTRACELLULAR"),
+        "albumin ratio liver extracellular",
+        "A physiological parameter representing the ratio of albumin concentration in plasma to that in the extracellular space of the liver.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_04134",
+        ("PBPKO_04134", "SERUM_ALBUMIN_CONCENTRATION"),
+        "serum albumin concentration",
+        "A physiological parameter representing the concentration of albumin in serum.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_04135",
+        ("PBPKO_04135", "TUBULAR_FLUID_FLOW_RATE"),
+        "tubular fluid flow rate",
+        "A bodily fluid flow rate parameter representing the flow rate of tubular fluid through the proximal tubule of the kidney compartment.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_04136",
+        ("PBPKO_04136", "URINE_FLOW_RATE"),
+        "urine flow rate",
+        "A bodily fluid flow rate parameter representing the rate at which urine is produced and excreted from the kidney compartment.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_04137",
+        ("PBPKO_04137", "MENSTRUAL_PLASMA_FLOW_RATE"),
+        "menstrual plasma flow rate",
+        "A bodily fluid flow rate parameter representing the rate at which plasma is lost from the body through menstruation.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_04138",
+        ("PBPKO_04138", "BODYWEIGHT_AT_BIRTH"),
+        "bodyweight at birth",
+        "A bodyweight representing the body weight of an individual at birth, used as the initial value for body weight growth in lifetime models.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_04139",
+        ("PBPKO_04139", "VOLUME_FRACTION_RELATIVE_TO_COMPARTMENT_VOLUME"),
+        "volume fraction relative to compartment volume",
+        "A physiological parameter representing the dimensionless fraction of the volume of a compartment that is occupied by one of its constituent parts.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_04140",
+        ("PBPKO_04140", "VOLUME_FRACTION_OF_KIDNEY_PROXIMAL_TUBULE_IN_KIDNEY"),
+        "volume fraction of kidney proximal tubule in kidney",
+        "A volume fraction relative to compartment volume representing the fraction of the kidney volume occupied by the kidney proximal tubule.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_04141",
+        (
+            "PBPKO_04141",
+            "VOLUME_FRACTION_OF_KIDNEY_PROXIMAL_TUBULE_TISSUE_IN_KIDNEY_PROXIMAL_TUBULE",
+        ),
+        "volume fraction of kidney proximal tubule tissue in kidney proximal tubule",
+        "A volume fraction relative to compartment volume representing the fraction of the kidney proximal tubule volume occupied by the kidney proximal tubule tissue.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_04142",
+        (
+            "PBPKO_04142",
+            "VOLUME_FRACTION_OF_KIDNEY_PROXIMAL_TUBULE_LUMEN_IN_KIDNEY_PROXIMAL_TUBULE",
+        ),
+        "volume fraction of kidney proximal tubule lumen in kidney proximal tubule",
+        "A volume fraction relative to compartment volume representing the fraction of the kidney proximal tubule volume occupied by the kidney proximal tubule lumen.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_04143",
+        ("PBPKO_04143", "VOLUME_FRACTION_OF_KIDNEY_REST_LUMEN_IN_KIDNEY_REST"),
+        "volume fraction of kidney rest lumen in kidney rest",
+        "A volume fraction relative to compartment volume representing the fraction of the rest of kidney volume occupied by the kidney rest lumen.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_04144",
+        ("PBPKO_04144", "VOLUME_OF_KIDNEY_PROXIMAL_TUBULE"),
+        "volume of kidney proximal tubule",
+        "A volume parameter representing the total volume of the kidney proximal tubule compartment.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_04145",
+        ("PBPKO_04145", "VOLUME_FRACTION_OF_INTRACELLULAR_SPACE"),
+        "volume fraction of intracellular space",
+        "A volume fraction relative to compartment volume representing the fraction of the volume of a tissue compartment occupied by the intracellular space.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_04146",
+        ("PBPKO_04146", "VOLUME_FRACTION_OF_EXTRACELLULAR_SPACE"),
+        "volume fraction of extracellular space",
+        "A volume fraction relative to compartment volume representing the fraction of the volume of a tissue compartment occupied by the extracellular space, comprising the vascular and interstitial spaces.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_04147",
+        ("PBPKO_04147", "HEMATOCRIT_FRACTION"),
+        "hematocrit fraction",
+        "A physiological parameter representing the dimensionless fraction of the whole blood volume occupied by red blood cells.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_04148",
+        ("PBPKO_04148", "VOLUME_OF_URINE"),
+        "volume of urine",
+        "A volume parameter representing the volume of urine in the urine compartment.",
+        (),
+        False,
+    ),
+    (
         "PBPKO_05001",
         ("PBPKO_05001", "MOLAR_VOLUME"),
         "molar volume",
@@ -14861,7 +16646,531 @@ _terms: list[TermData] = [
         (),
         False,
     ),
+    (
+        "PBPKO_06069",
+        ("PBPKO_06069", "AMOUNT_OF_DAILY_UPTAKE"),
+        "amount of daily uptake",
+        "An output parameter that is the total amount of the chemical taken up by the body per day.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_06070",
+        ("PBPKO_06070", "CONCENTRATION_IN_COLON"),
+        "concentration in colon",
+        "A concentration of compound in compartment that is the concentration measured in the colon compartment.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_06071",
+        ("PBPKO_06071", "AMOUNT_IN_HAIR"),
+        "amount in hair",
+        "An amount of compound in compartment that is the amount measured in the hair compartment.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_06072",
+        ("PBPKO_06072", "AMOUNT_IN_RED_BLOOD_CELLS"),
+        "amount in red blood cells",
+        "An amount of compound in compartment that is the amount measured in the red blood cell compartment.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_06073",
+        ("PBPKO_06073", "AMOUNT_IN_METALLOTHIONEIN"),
+        "amount in metallothionein",
+        "An amount of compound in compartment that is the amount measured in the metallothionein compartment.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_06074",
+        ("PBPKO_06074", "TOTAL_AMOUNT_EXCRETED"),
+        "total amount excreted",
+        "An output parameter that is the total amount of the chemical excreted from the body by all routes.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_06075",
+        ("PBPKO_06075", "TOTAL_BODY_BURDEN"),
+        "total body burden",
+        "An output parameter that is the total amount of the chemical present in the body.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_06076",
+        ("PBPKO_06076", "AMOUNT_IN_CORD_BLOOD"),
+        "amount in cord blood",
+        "An amount of compound in compartment that is the amount measured in the cord blood compartment at the start of the simulation.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_06077",
+        ("PBPKO_06077", "CONCENTRATION_IN_CORD_BLOOD"),
+        "concentration in cord blood",
+        "A concentration of compound in compartment that is the concentration measured in the cord blood compartment at the start of the simulation.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_06078",
+        ("PBPKO_06078", "AMOUNT_IN_MENSTRUAL_PLASMA"),
+        "amount in menstrual plasma",
+        "An amount of compound in compartment representing the amount of compound in the menstrual plasma compartment.",
+        (),
+        False,
+    ),
     ("PBPKO_07001", ("PBPKO_07001", "INVITRO_PBPK"), "invitro pbpk", None, (), False),
+    (
+        "PBPKO_07002",
+        ("PBPKO_07002", "GENERIC_FISH_PBPK"),
+        "generic fish pbpk",
+        "A physiologically based pharmacokinetic model that represents a generic fish rather than a single named fish species.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_07003",
+        ("PBPKO_07003", "GENERIC_CRUSTACEAN_PBPK"),
+        "generic crustacean pbpk",
+        "A physiologically based pharmacokinetic model that represents a generic crustacean rather than a single named crustacean species.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_07004",
+        ("PBPKO_07004", "GENERIC_ALGAE_PBPK"),
+        "generic algae pbpk",
+        "A physiologically based pharmacokinetic model that represents a generic alga rather than a single named algal species.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_07005",
+        ("PBPKO_07005", "LEMNA_PBPK"),
+        "lemna pbpk",
+        "A physiologically based pharmacokinetic model that represents a plant of the genus Lemna.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_08001",
+        (
+            "PBPKO_08001",
+            "FRACTION_OF_POORLY_PERFUSED_TISSUE_BLOOD_FLOW_GOING_TO_VENOUS_BLOOD",
+        ),
+        "fraction of poorly perfused tissue blood flow going to venous blood",
+        "A physiological parameter that is the dimensionless fraction of blood leaving the poorly perfused tissue compartment that returns directly to mixed venous blood rather than being routed through the kidney.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_08002",
+        ("PBPKO_08002", "FRACTION_OF_SKIN_BLOOD_FLOW_GOING_TO_VENOUS_BLOOD"),
+        "fraction of skin blood flow going to venous blood",
+        "A physiological parameter that is the dimensionless fraction of blood leaving the skin compartment that returns directly to mixed venous blood rather than being routed through the kidney.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_08003",
+        ("PBPKO_08003", "REFERENCE_MASS_SPECIFIC_CARDIAC_OUTPUT"),
+        "reference mass specific cardiac output",
+        "A cardiac output rate that is the cardiac output per unit body weight specified at a reference body weight and reference temperature.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_08005",
+        ("PBPKO_08005", "REFERENCE_TEMPERATURE_FOR_CARDIAC_OUTPUT"),
+        "reference temperature for cardiac output",
+        "A parameter that is the absolute temperature at which the reference mass-specific cardiac output is specified.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_08006",
+        ("PBPKO_08006", "REFERENCE_MASS_SPECIFIC_OXYGEN_CONSUMPTION_RATE"),
+        "reference mass specific oxygen consumption rate",
+        "A physiological parameter that is the oxygen consumption rate per unit body weight specified at a reference body weight and reference temperature.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_08008",
+        ("PBPKO_08008", "REFERENCE_TEMPERATURE_FOR_OXYGEN_CONSUMPTION"),
+        "reference temperature for oxygen consumption",
+        "A parameter that is the absolute temperature at which the reference mass-specific oxygen consumption rate is specified.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_08009",
+        ("PBPKO_08009", "OXYGEN_EXTRACTION_EFFICIENCY"),
+        "oxygen extraction efficiency",
+        "A physiological parameter that is the fraction of the oxygen in inspired water that is extracted across the respiratory exchange surface.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_08010",
+        ("PBPKO_08010", "DISSOLVED_OXYGEN_SATURATION_FRACTION"),
+        "dissolved oxygen saturation fraction",
+        "A parameter that is the fraction of the oxygen saturation concentration that is present in the exposure water.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_08011",
+        ("PBPKO_08011", "ENERGY_CONDUCTANCE"),
+        "energy conductance",
+        "A physiological parameter that is the rate at which reserve is mobilised relative to structural length in the Dynamic Energy Budget model.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_08012",
+        ("PBPKO_08012", "ENERGY_INVESTMENT_RATIO"),
+        "energy investment ratio",
+        "A physiological parameter that is the dimensionless ratio describing the relative energy investment in growth compared with somatic maintenance in the Dynamic Energy Budget model.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_08013",
+        ("PBPKO_08013", "SOMATIC_MAINTENANCE_RATE_COEFFICIENT"),
+        "somatic maintenance rate coefficient",
+        "A physiological parameter that is the Dynamic Energy Budget rate coefficient describing somatic maintenance costs per unit structural biomass.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_08014",
+        ("PBPKO_08014", "ENERGY_AT_STATE_OF_MATURITY_AT_METAMORPHOSIS"),
+        "energy at state of maturity at metamorphosis",
+        "A physiological parameter that is the cumulative energy invested in maturity at metamorphosis in the growth submodel.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_08015",
+        ("PBPKO_08015", "ENERGY_AT_STATE_OF_MATURITY_AT_BIRTH"),
+        "energy at state of maturity at birth",
+        "A physiological parameter that is the cumulative energy invested in maturity at birth in the growth submodel.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_08016",
+        ("PBPKO_08016", "SHAPE_COEFFICIENT"),
+        "shape coefficient",
+        "A physiological parameter that is the dimensionless coefficient relating structural length to measured physical length in the Dynamic Energy Budget growth model.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_08017",
+        ("PBPKO_08017", "BODYWEIGHT_LENGTH_COEFFICIENT"),
+        "bodyweight length coefficient",
+        "A physiological parameter that is the coefficient a in the body weight-length relationship used to calculate body weight from length.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_08018",
+        ("PBPKO_08018", "BODYWEIGHT_LENGTH_EXPONENT"),
+        "bodyweight length exponent",
+        "A physiological parameter that is the dimensionless exponent b in the body weight-length relationship used to calculate body weight from length.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_08019",
+        ("PBPKO_08019", "ARRHENIUS_TEMPERATURE"),
+        "arrhenius temperature",
+        "A parameter that is the temperature used in the Arrhenius correction of growth, cardiac output and oxygen consumption.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_08020",
+        ("PBPKO_08020", "REFERENCE_TEMPERATURE_FOR_DEB_GROWTH"),
+        "reference temperature for DEB growth",
+        "A parameter that is the absolute reference temperature used for the temperature correction of the Dynamic Energy Budget growth process.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_08021",
+        ("PBPKO_08021", "CONSTANT_FOOD_LEVEL"),
+        "constant food level",
+        "A parameter that is the dimensionless constant describing relative food availability, where 1 represents ad libitum feeding and 0 represents starvation.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_08022",
+        ("PBPKO_08022", "RELATIVE_WATER_CONTENT_OF_LIVER"),
+        "relative water content of liver",
+        "A physiological parameter that is the dimensionless fraction of the wet mass of the liver compartment that is water, used in the tissue:blood partition-coefficient QSAR.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_08023",
+        ("PBPKO_08023", "RELATIVE_WATER_CONTENT_OF_BRAIN"),
+        "relative water content of brain",
+        "A physiological parameter that is the dimensionless fraction of the wet mass of the brain compartment that is water, used in the tissue:blood partition-coefficient QSAR.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_08024",
+        ("PBPKO_08024", "RELATIVE_WATER_CONTENT_OF_GONADS"),
+        "relative water content of gonads",
+        "A physiological parameter that is the dimensionless fraction of the wet mass of the gonads compartment that is water, used in the tissue:blood partition-coefficient QSAR.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_08025",
+        ("PBPKO_08025", "RELATIVE_WATER_CONTENT_OF_ADIPOSE_TISSUE"),
+        "relative water content of adipose tissue",
+        "A physiological parameter that is the dimensionless fraction of the wet mass of the adipose tissue compartment that is water, used in the tissue:blood partition-coefficient QSAR.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_08026",
+        ("PBPKO_08026", "RELATIVE_WATER_CONTENT_OF_SKIN"),
+        "relative water content of skin",
+        "A physiological parameter that is the dimensionless fraction of the wet mass of the skin compartment that is water, used in the tissue:blood partition-coefficient QSAR.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_08027",
+        ("PBPKO_08027", "RELATIVE_WATER_CONTENT_OF_GASTROINTESTINAL_TRACT"),
+        "relative water content of gastrointestinal tract",
+        "A physiological parameter that is the dimensionless fraction of the wet mass of the gastrointestinal tract compartment that is water, used in the tissue:blood partition-coefficient QSAR.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_08028",
+        ("PBPKO_08028", "RELATIVE_WATER_CONTENT_OF_KIDNEY"),
+        "relative water content of kidney",
+        "A physiological parameter that is the dimensionless fraction of the wet mass of the kidney compartment that is water, used in the tissue:blood partition-coefficient QSAR.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_08029",
+        ("PBPKO_08029", "RELATIVE_WATER_CONTENT_OF_RICHLY_PERFUSED_TISSUE"),
+        "relative water content of richly perfused tissue",
+        "A physiological parameter that is the dimensionless fraction of the wet mass of the richly perfused tissue compartment that is water, used in the tissue:blood partition-coefficient QSAR.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_08030",
+        ("PBPKO_08030", "RELATIVE_WATER_CONTENT_OF_POORLY_PERFUSED_TISSUE"),
+        "relative water content of poorly perfused tissue",
+        "A physiological parameter that is the dimensionless fraction of the wet mass of the poorly perfused tissue compartment that is water, used in the tissue:blood partition-coefficient QSAR.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_08031",
+        ("PBPKO_08031", "RELATIVE_LIPID_CONTENT_OF_LIVER"),
+        "relative lipid content of liver",
+        "A physiological parameter that is the dimensionless fraction of the wet mass of the liver compartment that is lipid, used in the tissue:blood partition-coefficient QSAR.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_08032",
+        ("PBPKO_08032", "RELATIVE_LIPID_CONTENT_OF_BRAIN"),
+        "relative lipid content of brain",
+        "A physiological parameter that is the dimensionless fraction of the wet mass of the brain compartment that is lipid, used in the tissue:blood partition-coefficient QSAR.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_08033",
+        ("PBPKO_08033", "RELATIVE_LIPID_CONTENT_OF_GONADS"),
+        "relative lipid content of gonads",
+        "A physiological parameter that is the dimensionless fraction of the wet mass of the gonads compartment that is lipid, used in the tissue:blood partition-coefficient QSAR.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_08034",
+        ("PBPKO_08034", "RELATIVE_LIPID_CONTENT_OF_ADIPOSE_TISSUE"),
+        "relative lipid content of adipose tissue",
+        "A physiological parameter that is the dimensionless fraction of the wet mass of the adipose tissue compartment that is lipid, used in the tissue:blood partition-coefficient QSAR.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_08035",
+        ("PBPKO_08035", "RELATIVE_LIPID_CONTENT_OF_SKIN"),
+        "relative lipid content of skin",
+        "A physiological parameter that is the dimensionless fraction of the wet mass of the skin compartment that is lipid, used in the tissue:blood partition-coefficient QSAR.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_08036",
+        ("PBPKO_08036", "RELATIVE_LIPID_CONTENT_OF_GASTROINTESTINAL_TRACT"),
+        "relative lipid content of gastrointestinal tract",
+        "A physiological parameter that is the dimensionless fraction of the wet mass of the gastrointestinal tract compartment that is lipid, used in the tissue:blood partition-coefficient QSAR.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_08037",
+        ("PBPKO_08037", "RELATIVE_LIPID_CONTENT_OF_KIDNEY"),
+        "relative lipid content of kidney",
+        "A physiological parameter that is the dimensionless fraction of the wet mass of the kidney compartment that is lipid, used in the tissue:blood partition-coefficient QSAR.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_08038",
+        ("PBPKO_08038", "RELATIVE_LIPID_CONTENT_OF_RICHLY_PERFUSED_TISSUE"),
+        "relative lipid content of richly perfused tissue",
+        "A physiological parameter that is the dimensionless fraction of the wet mass of the richly perfused tissue compartment that is lipid, used in the tissue:blood partition-coefficient QSAR.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_08039",
+        ("PBPKO_08039", "RELATIVE_LIPID_CONTENT_OF_POORLY_PERFUSED_TISSUE"),
+        "relative lipid content of poorly perfused tissue",
+        "A physiological parameter that is the dimensionless fraction of the wet mass of the poorly perfused tissue compartment that is lipid, used in the tissue:blood partition-coefficient QSAR.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_08040",
+        ("PBPKO_08040", "MASS_SPECIFIC_CARDIAC_OUTPUT"),
+        "mass specific cardiac output",
+        "A cardiac output rate that is the cardiac output per unit body weight after adjustment for water temperature and body weight.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_08041",
+        ("PBPKO_08041", "MASS_SPECIFIC_OXYGEN_CONSUMPTION_RATE"),
+        "mass specific oxygen consumption rate",
+        "A physiological parameter that is the oxygen consumption rate per unit body weight after adjustment for water temperature and body weight.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_08042",
+        ("PBPKO_08042", "OXYGEN_CONSUMPTION_RATE"),
+        "oxygen consumption rate",
+        "A physiological parameter that is the total mass of oxygen consumed by the organism per unit time.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_08043",
+        ("PBPKO_08043", "AFFERENT_DISSOLVED_OXYGEN_CONCENTRATION"),
+        "afferent dissolved oxygen concentration",
+        "A parameter that is the dissolved oxygen concentration in the water entering the respiratory exchange surface.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_08044",
+        ("PBPKO_08044", "EFFECTIVE_RESPIRATORY_VOLUME"),
+        "effective respiratory volume",
+        "A physiological parameter that is the effective volume of water passing the perfused respiratory exchange surface per unit time.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_08045",
+        ("PBPKO_08045", "BLOOD_WATER_EXCHANGE_COEFFICIENT"),
+        "blood water exchange coefficient",
+        "A biochemical parameter that is the effective clearance governing exchange of the chemical between water and blood across the gills.",
+        (),
+        False,
+    ),
+    (
+        "PBPKO_10001",
+        ("PBPKO_10001", "INVOLVES_PROCESS"),
+        "involves process",
+        None,
+        (),
+        False,
+    ),
+    (
+        "PBPKO_10002",
+        ("PBPKO_10002", "HAS_COMPARTMENT"),
+        "has compartment",
+        None,
+        (),
+        False,
+    ),
+    (
+        "PBPKO_10004",
+        ("PBPKO_10004", "HAS_TRANSPORTER"),
+        "has transporter",
+        None,
+        (),
+        False,
+    ),
+    (
+        "PBPKO_10006",
+        ("PBPKO_10006", "HAS_BIOCHEMICAL_PARAMETER"),
+        "has biochemical parameter",
+        None,
+        (),
+        False,
+    ),
+    (
+        "PBPKO_10007",
+        ("PBPKO_10007", "HAS_PHYSICOCHEMICAL_PARAMETER"),
+        "has physicochemical parameter",
+        None,
+        (),
+        False,
+    ),
+    (
+        "PBPKO_10008",
+        ("PBPKO_10008", "HAS_PHYSIOLOGICAL_PARAMETER"),
+        "has physiological parameter",
+        None,
+        (),
+        False,
+    ),
+    (
+        "PBPKO_10009",
+        ("PBPKO_10009", "HAS_ROUTE_OF_EXPOSURE"),
+        "has route of exposure",
+        None,
+        (),
+        False,
+    ),
+    ("PBPKO_10010", ("PBPKO_10010", "HAS_PARAMETER"), "has parameter", None, (), False),
+    (
+        "PBPKO_10011",
+        ("PBPKO_10011", "HAS_OUTPUT_PARAMETER"),
+        "has output parameter",
+        None,
+        (),
+        False,
+    ),
     (
         "PR_000000001",
         ("PR_000000001", "PROTEIN"),
