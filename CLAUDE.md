@@ -124,7 +124,9 @@ hits a remote API: `ols.py` (EBI OLS4), `registry.py` (identifiers.org),
 `webservices/webservice.py`, whose `get_json` turns an unreachable service, an
 error response and a non-JSON body into one `WebserviceError`; a 404 raises its
 subclass `WebserviceNotFoundError`, which callers treat as an unknown entry and
-never answer from an outdated cache. `get_bytes` does the same for svg images. They share the
+never answer from an outdated cache. `get_bytes` does the same for svg images. `close_client`
+closes the shared client (an `atexit` hook and a session fixture of the tests call it, so no
+unclosed socket is reported at exit); the next `get_client` creates a new one. They share the
 JSON cache helpers in `cache.py`, gated by the module-level globals
 `pymetadata.CACHE_USE` (default `True`) and `pymetadata.CACHE_PATH`
 (`~/.cache/pymetadata`). These are read at call time, so consumers override them by
