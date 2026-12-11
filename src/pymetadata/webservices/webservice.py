@@ -5,7 +5,9 @@ transient error every now and then, e.g., a HTML error page with status 500
 instead of the expected JSON. `get_client` provides a shared `httpx2.Client`
 which retries these responses with an exponential backoff, follows redirects
 and applies a default timeout, so that a single hiccup of a service does not
-fail the query.
+fail the query. The shared client keeps its connections open between the
+queries; `close_client` closes them, which happens at the latest when the
+interpreter exits.
 
 ```python
 from pymetadata.webservices.webservice import get_json
@@ -21,8 +23,10 @@ parsed; `get_json` does that and the callers fall back to their cache, see
 `pymetadata.cache`.
 """
 
+import atexit
 import email.utils
 import logging
+import threading
 import time
 from typing import Any
 
@@ -52,6 +56,8 @@ _RETRIED_ERRORS = (
 )
 
 _CLIENT: httpx2.Client | None = None
+#: guards `_CLIENT`, so that threads querying at once share a single client
+_CLIENT_LOCK = threading.Lock()
 
 
 def _retry_after(response: httpx2.Response) -> float:
@@ -175,13 +181,32 @@ def get_client() -> httpx2.Client:
     """Get the shared client for the web service queries.
 
     Returns:
-        The shared client, created with `create_client` on first use.
+        The shared client, created with `create_client` on first use and
+        after `close_client`.
     """
     global _CLIENT
-    if _CLIENT is None:
-        _CLIENT = create_client()
+    with _CLIENT_LOCK:
+        if _CLIENT is None:
+            _CLIENT = create_client()
+        return _CLIENT
 
-    return _CLIENT
+
+def close_client() -> None:
+    """Close the shared client for the web service queries.
+
+    Closes the open connections of the shared client; the next `get_client`
+    creates a new one. Closing again, or before the first query, does nothing.
+    It is registered with `atexit`, so that the connections are closed before
+    the interpreter shuts down instead of being reported as unclosed sockets.
+    """
+    global _CLIENT
+    with _CLIENT_LOCK:
+        client, _CLIENT = _CLIENT, None
+    if client is not None:
+        client.close()
+
+
+atexit.register(close_client)
 
 
 class WebserviceError(OSError):

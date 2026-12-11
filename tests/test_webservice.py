@@ -1,5 +1,7 @@
 """Testing the shared web service client."""
 
+import subprocess
+import sys
 from collections.abc import Callable
 
 import httpx2
@@ -13,6 +15,7 @@ from pymetadata.webservices.webservice import (
     RETRY_STATUS_CODES,
     TIMEOUT,
     _RetryTransport,
+    close_client,
     create_client,
     get_client,
 )
@@ -42,6 +45,62 @@ def test_client_is_shared() -> None:
     """Test that the client is created once."""
     assert get_client() is get_client()
     assert isinstance(get_client(), httpx2.Client)
+
+
+def test_close_client(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Test that the closed client is replaced by a new one which answers queries."""
+    created: list[httpx2.Client] = []
+
+    def create() -> httpx2.Client:
+        client = create_client(
+            transport=httpx2.MockTransport(
+                lambda request: httpx2.Response(200, json=len(created))
+            )
+        )
+        created.append(client)
+        return client
+
+    monkeypatch.setattr(webservice, "create_client", create)
+    monkeypatch.setattr(webservice, "_CLIENT", None)
+
+    assert webservice.get_json("https://example.org/a") == 1
+    client = get_client()
+    close_client()
+    assert client.is_closed
+
+    assert webservice.get_json("https://example.org/a") == 2
+    new_client = get_client()
+    assert new_client is not client
+    assert not new_client.is_closed
+    assert created == [client, new_client]
+
+    close_client()
+    close_client()
+    assert new_client.is_closed
+    assert webservice._CLIENT is None
+
+
+def test_close_client_without_client(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Test that closing before the first query does nothing."""
+    monkeypatch.setattr(webservice, "_CLIENT", None)
+    close_client()
+    assert webservice._CLIENT is None
+
+
+def test_close_client_at_exit() -> None:
+    """Test that the shared client is closed when the interpreter exits."""
+    # the exit hooks run in reverse order, i.e., the check after `close_client`
+    code = (
+        "import atexit\n"
+        "clients = []\n"
+        "atexit.register(lambda: print(clients[0].is_closed))\n"
+        "from pymetadata.webservices import webservice\n"
+        "clients.append(webservice.get_client())\n"
+    )
+    result = subprocess.run(
+        [sys.executable, "-c", code], capture_output=True, text=True, check=True
+    )
+    assert result.stdout.strip() == "True"
 
 
 def test_client_configuration() -> None:
