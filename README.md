@@ -1,4 +1,7 @@
-![pymetadata logo](./docs/images/favicon/pymetadata-100x100-300dpi.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/matthiaskoenig/pymetadata/develop/docs/images/brand/logo-dark.svg">
+  <img src="https://raw.githubusercontent.com/matthiaskoenig/pymetadata/develop/docs/images/brand/logo.svg" width="385" height="96" alt="pymetadata">
+</picture>
 
 # pymetadata: python utilities for metadata and COMBINE archives
 [![GitHub Actions CI/CD Status](https://github.com/matthiaskoenig/pymetadata/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/matthiaskoenig/pymetadata/actions/workflows/ci-cd.yml) [![Documentation](https://img.shields.io/badge/docs-pymetadata-008080.svg)](https://matthiaskoenig.github.io/pymetadata) [![Version](https://img.shields.io/pypi/v/pymetadata.svg)](https://pypi.org/project/pymetadata/) [![Python Versions](https://img.shields.io/pypi/pyversions/pymetadata.svg)](https://pypi.org/project/pymetadata/) [![MIT License](https://img.shields.io/pypi/l/pymetadata.svg)](https://opensource.org/licenses/MIT) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.5308801.svg)](https://doi.org/10.5281/zenodo.5308801)
