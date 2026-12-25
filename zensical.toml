@@ -10,6 +10,8 @@ repo_url = "https://github.com/matthiaskoenig/pymetadata"
 repo_name = "matthiaskoenig/pymetadata"
 edit_uri = "edit/develop/docs/"
 
+extra_css = ["stylesheets/brand.css"]
+
 nav = [
   { "Home" = "index.md" },
   { "Installation" = "installation.md" },
@@ -44,12 +46,17 @@ nav = [
     ] },
   ] },
   { "Contributing" = "development.md" },
+  { "Brand" = "brand.md" },
 ]
 
 [project.theme]
 language = "en"
-favicon = "images/favicon/favicon.ico"
-logo = "images/favicon/pymetadata-100x100-300dpi.png"
+# the identity of pymetadata (docs/brand.md): the mark, its favicons and the palette `custom`
+# of docs/stylesheets/brand.css; the fonts are self-hosted there, so the theme loads none
+custom_dir = "overrides"
+font = false
+favicon = "images/brand/favicon.ico"
+logo = "images/brand/mark.svg"
 features = [
   "content.action.edit",
   "content.code.annotate",
@@ -75,16 +82,16 @@ toggle.name = "Switch to light mode"
 [[project.theme.palette]]
 media = "(prefers-color-scheme: light)"
 scheme = "default"
-primary = "teal"
-accent = "teal"
+primary = "custom"
+accent = "custom"
 toggle.icon = "lucide/sun"
 toggle.name = "Switch to dark mode"
 
 [[project.theme.palette]]
 media = "(prefers-color-scheme: dark)"
 scheme = "slate"
-primary = "teal"
-accent = "teal"
+primary = "custom"
+accent = "custom"
 toggle.icon = "lucide/moon"
 toggle.name = "Switch to system preference"
 
